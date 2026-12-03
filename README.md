@@ -1,6 +1,9 @@
 
 # Total War, Total Innovation
 
+
+## Axis & Allies: 1940 – Research & Development System
+
 The Second World War was not only fought with armies and factories — it was fought with ideas. Within six years, the world went from biplanes to jet fighters, from carrier raids to ballistic rockets, from vacuum tubes to electronic computers, from cavalry screens to radar-directed fire control. The side that could turn a laboratory insight into a battlefield advantage fastest often decided the campaign before the first division ever made contact.
 
 Axis & Allies 1940 Global already captures the industrial and strategic sweep of the war: production, logistics, sea lanes, the grinding arithmetic of empire. But it leaves one decisive dimension largely untouched — the race for new technology. In the real war, a single innovation could shift the balance of a front: proximity fuses over the Pacific, improved radar over Britain, convoy codes in the Atlantic, heavy bombers over Germany, atomic research in the desert.
@@ -10,9 +13,6 @@ Axis & Allies 1940 Global already captures the industrial and strategic sweep of
 The design aims for three things: historical grounding (technologies reflect real wartime programmes, their prerequisites and their limits), integration with existing play (research competes with production for the same scarce resources), and replayability (different research paths produce recognisably different armies and different wars).
 
 This project adds a modular **Research & Development (R&D) system** to **Axis & Allies: 1940**. It is a civilization-style system where you research technologies in different areas/domains, which open up new technologies on turn. The technologies offer perks in different areas. The core research and technology system works on its own; optional modules such as Oil, Nuclear research and Zombies can be added for players who want to push the war into stranger and more desperate territory.
-
-
-## Axis & Allies: 1940 – Research & Development System
 
 This is the development repository where all the materials for the game are gathered, including add-ons and the possibility to in- or exclude them (the modules can also be used **standalone** without the R&D system): 
 
