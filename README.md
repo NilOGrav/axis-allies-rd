@@ -154,5 +154,5 @@ options:
 
 This will generate a dot-file (in output/dot/.) from the csv-file, which is than converted to a svg-file (in output/svg/.) that contains the Tech tree.
 
-Please check https://github.com/NilOGrav/axis-allies-rd/blob/main/src/README.md
+Please check the ['README'](main/src/README.md) in the source code directory.
 
