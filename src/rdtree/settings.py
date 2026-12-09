@@ -29,7 +29,8 @@ HEX_COLOR = re.compile(r"^#[0-9a-fA-F]{6}$")
 # Top-level sections that exist. Anything else is reported as a typo.
 SECTIONS = {
     "layout", "domains", "colors", "dim", "dot_view", "edge_views",
-    "node_views", "cluster_view", "postprocess", "paths", "check",
+    "node_views", "cluster_view", "postprocess", "paths", "obsidian",
+    "check",
 }
 
 # The data checks of check.py. Each has a level in [check]:
@@ -64,7 +65,8 @@ REQUIRED_KEYS = [
     "postprocess.band_tiers_from", "postprocess.band_tiers_to",
     "postprocess.corner_radius",
     "paths.root", "paths.tech_list", "paths.txt_dir", "paths.svg_dir",
-    "paths.dot_dir",
+    "paths.dot_dir", "paths.obsidian_dir",
+    "obsidian.entities_folder", "obsidian.index_folder",
 ] + [f"check.{check}" for check in CHECK_IDS]
 
 # Loaded values (set by load()).
@@ -82,6 +84,7 @@ edge_views = None
 node_views = None
 cluster_view = None
 paths = None
+obsidian = None
 check_levels = None
 
 
@@ -126,6 +129,30 @@ def _validate(cfg, source):
                 f"one of: {', '.join(CHECK_LEVELS)}."
             )
 
+    folders = []
+
+    for key in ("entities_folder", "index_folder"):
+        value = cfg["obsidian"][key]
+        if (
+            not isinstance(value, str)
+            or value in ("", ".", "..")
+            or value != value.strip()
+            or "/" in value
+            or "\\" in value
+        ):
+            raise SystemExit(
+                f"{source}: [obsidian] {key} is {value!r}; it must be "
+                f"a plain folder name (no slashes, not empty, '.' or "
+                f"'..')."
+            )
+        folders.append(value.lower())
+
+    if folders[0] == folders[1]:
+        raise SystemExit(
+            f"{source}: [obsidian] entities_folder and index_folder "
+            f"must be different folders."
+        )
+
     seen = set()
 
     for index, entry in enumerate(cfg["domains"], start=1):
@@ -165,7 +192,7 @@ def _resolve_paths(cfg, config_path):
 
     resolved = {"root": root}
 
-    for key in ("tech_list", "txt_dir", "svg_dir", "dot_dir"):
+    for key in ("tech_list", "txt_dir", "svg_dir", "dot_dir", "obsidian_dir"):
         resolved[key] = os.path.normpath(
             os.path.join(root, cfg["paths"][key])
         )
@@ -179,7 +206,7 @@ def load(config_path):
     global config_file, config, layout, domain_order, domain_colors
     global DEFAULT_DOMAIN_COLOR, CLUSTER_DARKEN_FACTOR, or_colors
     global dim_config, dot_view, edge_views, node_views, cluster_view
-    global paths, check_levels
+    global paths, check_levels, obsidian
 
     if tomllib is None:
         raise SystemExit(
@@ -230,5 +257,6 @@ def load(config_path):
 
     paths = _resolve_paths(cfg, config_path)
     check_levels = cfg["check"]
+    obsidian = cfg["obsidian"]
 
     return config_path

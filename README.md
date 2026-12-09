@@ -123,31 +123,35 @@ Since of v10.2 Github is handling the version history.
 `$ python3 src/tech_tree.py --help`
  
 ```
-usage: tech_tree.py [-h] [--config FILE] [--view {full,module,domain,path,chain}] [--filter VALUE] [--dim {grey,fade,none}]
-                    [--hide-domain NAME] [--notxt] [--nodot] [--nosvg] [--nosimple] [--nogrd]
-                    input_file
+usage: tech_tree.py [-h] [--file CSV] [--config FILE] [--check] [--strict] [--view {full,module,domain,path,chain}]
+                    [--filter VALUE] [--dim {grey,fade,none}] [--hide-domain NAME] [--notxt] [--nodot] [--nosvg]
+                    [--nosimple] [--nogrd] [--obsidian]
 
 Axis & Allies R&D Tech Tree Generator
 
-positional arguments:
-  input_file            CSV data file path
-
 options:
   -h, --help            show this help message and exit
-  --config FILE         TOML config file with domain order/colours, layout and styling. Default: tech_tree.toml next to this script, or
-                        built-in defaults if that file does not exist.
+  --file CSV            Tech List CSV to read. Default: paths.tech_list from the config file.
+  --config FILE         TOML config file: domain order and colours, layout, styling and input/output paths. Default:
+                        tech_tree.toml next to this script.
+  --check               Only check the Tech List for mistakes and print a report; no files are written. Exit status 1
+                        if there are errors.
+  --strict              With --check: exit status 1 for warnings as well.
   --view {full,module,domain,path,chain}
                         View type: full (default), module, domain, path, or chain. Use --filter to specify the value.
   --filter VALUE        Value for --view: module name (NUCLEAR), domain name (Air), or node ID for chain view (P.9.NU).
   --dim {grey,fade,none}
-                        How to display non-highlighted nodes: grey (flat grey), fade (washed-out domain colour), none (remove entirely).
-                        Default: grey.
+                        How to display non-highlighted nodes: grey (flat grey), fade (washed-out domain colour), none
+                        (remove entirely). Default: grey.
   --hide-domain NAME    Exclude all nodes of this domain from every output. May be given more than once.
   --notxt               Skip text file output.
   --nodot               Skip writing DOT files (both renderers).
   --nosvg               Skip SVG generation (both renderers).
   --nosimple            Skip the simple Graphviz dot renderer entirely.
   --nogrd               Skip the grid neato renderer entirely.
+  --obsidian            Also export the Tech List as an Obsidian vault: one Markdown note per technology plus index
+                        notes, in paths.obsidian_dir. Always the full tree: not affected by --view, --dim or --hide-
+                        domain. Combine with --notxt --nodot --nosvg to write only the vault.
 ```
 
 `$ python3 src/tech_tree.py --config src/tech_tree.toml `

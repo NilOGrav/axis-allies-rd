@@ -55,10 +55,16 @@ is shown. Renderers turn the one canonical graph into views.
          |                               widened to keep the padding
          |       -> dot_dir + svg_dir
          |
-         +--- paths (txt_dir, dot_dir, svg_dir, tech_list) <--- config
+         |   export_vault()                         only with --obsidian
+         |       reads the canonical graph before any view or layout;
+         |       always the full tree; one Markdown note per technology
+         |       -> obsidian_dir
+         |
+         +--- paths (txt_dir, dot_dir, svg_dir, obsidian_dir, tech_list) <--- config
 
 Modules: settings (config), data (CSV and graph), check (data lint, run
 by --check on the raw CSV rows before any graph is built), views (styling
 and filters), layout (virtual grid), render_text, render_dot (simple),
-render_grid and svg_postprocess (grid), output (file locations), util.
+render_grid and svg_postprocess (grid), export_obsidian (Obsidian vault),
+output (file locations), util.
 """

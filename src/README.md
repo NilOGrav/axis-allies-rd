@@ -33,6 +33,8 @@ python src/tech_tree.py --view module --filter NUCLEAR --dim none
 python src/tech_tree.py --view chain  --filter P.9.NU
 python src/tech_tree.py --view path   --filter FIGHTER --dim grey
 python src/tech_tree.py --hide-domain Programs --nosimple
+python src/tech_tree.py --obsidian                      # also write the Obsidian vault
+python src/tech_tree.py --obsidian --notxt --nodot --nosvg   # only the vault
 ```
 
 ## Command line options
@@ -48,6 +50,7 @@ python src/tech_tree.py --hide-domain Programs --nosimple
 | `--dim {grey,fade,none}` | What happens to everything else: flat grey, faded domain colour, or removed. Default `grey`. |
 | `--hide-domain NAME` | Leave a domain out of every output. May be repeated. |
 | `--notxt` / `--nosimple` / `--nogrd` | Skip the text file / simple view / grid view. |
+| `--obsidian` | Also export the Tech List as an Obsidian vault (see "Obsidian vault"). Always the full tree: `--view`, `--dim` and `--hide-domain` do not affect it. `--check` never writes anything, with or without `--obsidian`. |
 | `--nodot` | Do not keep DOT files (Graphviz still gets a temporary one). |
 | `--nosvg` | Stop after writing DOT files. With both `--nodot` and `--nosvg`, nothing is written. |
 
@@ -67,13 +70,69 @@ files never do.
 The directories come from the config and are created when missing. You
 probably want `output/` in `.gitignore`.
 
+With `--obsidian` the vault is written to `paths.obsidian_dir` as well
+(next section).
+
+## Obsidian vault
+
+`python src/tech_tree.py --obsidian` writes one Markdown note per
+technology, ready to open as an Obsidian vault. It uses the same
+canonical graph as every other output (no second reading of the CSV
+dependencies) and needs neither Graphviz nor extra Python packages.
+
+```
+output/obsidian/
+  README.md                       what the notes mean
+  Technologies/                   one note per Tech List row, except cluster rows
+    A.2.01 Defensive Turrets.md
+  Index/                          generated overviews
+    All Technologies.md  Domains.md  Tiers.md  Modules.md  Paths.md
+```
+
+The vault location is `paths.obsidian_dir`; the two folder names are
+`[obsidian] entities_folder` and `index_folder`. Both folders belong to
+the export: a `.md` file in them that the run did not write is removed.
+Nothing else in the vault (such as `.obsidian/`) is touched, and a
+second run with unchanged data rewrites no file.
+
+**A note** has YAML frontmatter (`tech_id`, `aliases`, `tags`,
+`domain_code`, `tier`, `domain`, `name`, `type`, `module`, `category`,
+`path` and `unit_id` as lists, `dependencies`) and the sections
+Description, Flavour text, Dependencies and Remarks; empty sections are
+left out. File names are `<Tech_ID> <name>.md` (a colon becomes " -",
+characters that are not allowed in file names or that have a meaning in
+links are replaced by a space, names are cut at 200 bytes without ever
+cutting the ID), so links stay valid when a description changes.
+
+**How dependencies are written.** Links point from a technology to what
+it *requires*; there are no "required by" links (use Obsidian's
+backlinks pane).
+
+| In the Tech List | In the note |
+|---|---|
+| Each `DepGroup` column | One *requirement group*; all groups are required (AND). |
+| `A\|B` inside a column | One group *any one* with `A` and `B` as alternatives (OR). |
+| `(A.1.01\|A.1.02)` and `E.2.01` | Group 1 — any one: A.1.01, A.1.02; group 2 — required: E.2.01. |
+| A dependency on a cluster row (`X.A.01`) | One *any one* group listing the real members, with an italic line naming the cluster. No note or link exists for the cluster row itself. |
+| A dependency *of* a cluster row (it gates every member) | The same group in every member's note, after the member's own groups, marked as a dependency of the whole cluster. |
+
+The frontmatter repeats this as data: each entry of `dependencies` has
+`group`, `mode` (`"any one"` or `"required"`), `alternatives` and, for
+cluster-derived groups, `via`.
+
+Obsidian's graph view draws every link alike, so it cannot show AND
+versus OR, and the index notes link to every technology and so act as
+hubs. Exclude the `Index` folder in the graph filter to see only the
+technologies.
+
 ## Configuration: `tech_tree.toml`
 
 Every setting is required; a missing one is reported by name at start-up.
 
 | Section | What it controls |
 |---|---|
-| `[paths]` | `root` (relative to the config file), then `tech_list`, `txt_dir`, `svg_dir`, `dot_dir` (relative to `root`). |
+| `[paths]` | `root` (relative to the config file), then `tech_list`, `txt_dir`, `svg_dir`, `dot_dir`, `obsidian_dir` (relative to `root`). |
+| `[obsidian]` | `entities_folder` and `index_folder`: plain folder names inside the vault, different from each other. |
 | `[layout]` | `row_offset` (free rows between clusters), `late_tiers_from` (tiers from here on are centred on their domain). |
 | `[[domains]]` | One entry per domain: `name` and `color`. **The order of the entries is the vertical order of the domain bands.** |
 | `[colors]` | Default colour for unknown domains, how much darker cluster boxes are than nodes, colours cycled through for OR groups. |
@@ -243,7 +302,12 @@ settings.py                                 data.load_data()
      |                               widened to keep the padding
      |       -> dot_dir + svg_dir
      |
-     +--- paths (txt_dir, dot_dir, svg_dir, tech_list) <--- config
+     |   export_vault()                         only with --obsidian
+     |       reads the canonical graph before any view or layout;
+     |       always the full tree; one Markdown note per technology
+     |       -> paths.obsidian_dir
+     |
+     +--- paths (txt_dir, dot_dir, svg_dir, obsidian_dir, tech_list) <--- config
 ```
 
 The canonical graph never contains layout or Graphviz details; renderers
@@ -288,6 +352,7 @@ break tests of the code. The real config is only tested for being valid.
 | `test_layout` | Every technology placed once, bands, research centres, centred programme tiers. |
 | `test_check` | Every data check, including the cases that must *not* be reported. |
 | `test_render` | Golden DOT files (exact); cluster boxes, arrow anchors, dimming and canvas in the finished SVG. Needs Graphviz, skipped without. |
+| `test_obsidian` | The vault export: AND / OR / cluster representation, note content, file names and links (no dangling links), YAML (also parsed with PyYAML when installed, else skipped), index notes, idempotence and stale files, the real Tech List (link pairs equal the graph), settings and `--obsidian` on the command line. |
 | `test_cli` | `main()` end to end: output folders and suffixes, `--file`, `--nodot`/`--nosvg`, `--hide-domain`, `--check`. |
 
 Two tests also look at the real Tech List when it is present: the layout
@@ -304,6 +369,7 @@ deliberate change to what the renderers write, run
 
 | To add | Where |
 |---|---|
+| Anything that is specific to Obsidian (link syntax, frontmatter, file names) | `export_obsidian.py` only. What a technology requires comes from `data.requirement_groups`, which is independent of any output format. |
 | A new output (JSON export, cards, web data) | A new `render_*.py` module that takes `graph` and the resolved layout, plus a call in `tech_tree.py`. |
 | A new view type | `get_highlighted_nodes` in `views.py` and the `--view` choices in `tech_tree.py`. |
 | A new setting | `tech_tree.toml`, and `REQUIRED_KEYS` in `settings.py` if the program cannot run without it. Also add it to `tests/fixtures/test.toml`. |

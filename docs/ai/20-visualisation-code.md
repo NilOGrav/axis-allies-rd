@@ -1,6 +1,6 @@
 # Topic: Visualisation Code
 
-Last updated: 2026-11-09
+Last updated: 2026-12-08
 Status: Active
 
 ## Purpose
@@ -16,7 +16,7 @@ The tooling must support:
 
 - generating every view from the one authoritative data file;
 - keeping the technology data independent of how it is drawn;
-- several renderers (text, Graphviz overview, fixed-grid SVG) and future outputs without restructuring;
+- several outputs (text, Graphviz overview, fixed-grid SVG, Obsidian vault) and future outputs without restructuring;
 - checking the data for mistakes the picture would hide;
 - being tested, so that changes to the code can be proven not to change the output.
 
@@ -102,8 +102,11 @@ settings.py                                 data.load_data()
      |   render_simple_svg()    Graphviz dot, always the full tree
      |   render_grid_svg()      view filter, then neato -n, then SVG
      |                          post-processing
+     |   export_vault()         only with --obsidian; reads the canonical
+     |                          graph before any view or layout; always
+     |                          the full tree; one note per technology
      |
-     +--- paths (txt_dir, dot_dir, svg_dir, tech_list) <--- config
+     +--- paths (txt_dir, dot_dir, svg_dir, obsidian_dir, tech_list) <--- config
 ```
 
 The data check (`--check`) is a separate path: it reads the raw CSV rows, before any graph is built, and writes no files.
@@ -111,10 +114,11 @@ The data check (`--check`) is a separate path: it reads the raw CSV rows, before
 | Stage | Module | Responsibility |
 |---|---|---|
 | Configuration | `settings` | Read and validate `tech_tree.toml`; publish the values. |
-| Data | `data` | Read the CSV; build the canonical graph, including cluster endpoints with their member lists. |
+| Data | `data` | Read the CSV; build the canonical graph, including cluster endpoints with their member lists; `requirement_groups` states what each technology requires, as AND groups of OR alternatives. |
 | Styling and views | `views` | Per-node and per-edge appearance; hiding domains; highlighting (module, domain, path, chain); dimming. |
 | Layout | `layout` | The virtual grid. |
 | Renderers | `render_text`, `render_dot`, `render_grid`, `svg_postprocess` | Turn graph and layout into files. |
+| Obsidian export | `export_obsidian` | Turn the canonical graph and the CSV text into a vault of Markdown notes (see Obsidian Export). |
 | Output | `output` | Where files go and which of them are written. |
 | Data check | `check` | The data lint. |
 
@@ -230,7 +234,8 @@ Tiers 0 and 7 to 9 differ in content from tiers 1 to 6 (base facilities and nati
 
 | Section | Controls |
 |---|---|
-| `[paths]` | `root` (relative to the configuration file), then the Tech List and the text, SVG and DOT folders (relative to `root`). |
+| `[paths]` | `root` (relative to the configuration file), then the Tech List and the text, SVG, DOT and Obsidian folders (relative to `root`). |
+| `[obsidian]` | The two folder names inside the vault. |
 | `[layout]` | Free rows between clusters; first late tier. |
 | `[[domains]]` | Domain name and colour. The order of the entries is the vertical order of the bands. |
 | `[colors]` | Default colour for unknown domains; how much darker a cluster box is than a node; the colours cycled through for OR groups. |
@@ -283,7 +288,7 @@ The code tests use a frozen copy of this file, so tuning the real configuration 
 | VIS-083 | The tests need only the Python standard library. Tests that need Graphviz or the real Tech List skip themselves when those are absent. | Current design |
 | VIS-084 | The real Tech List is tested only for integrity (no duplicate ids, missing fields, unknown references, unresearchable technologies). Design judgements are the designer's, not tests. | Current design |
 
-The suite covers configuration, data and graph semantics, layout, every data check, rendering and the command line end to end. At the time of writing it has 97 tests. A deliberate-bug check (introducing known bugs one at a time into a scratch copy) was used to confirm that the tests detect them.
+The suite covers configuration, data and graph semantics, layout, every data check, rendering, the Obsidian export and the command line end to end. At the time of writing it has 148 tests (97 before the Obsidian export). The Obsidian tests parse the frontmatter with PyYAML when it is installed and skip that part otherwise; PyYAML is not a requirement. A deliberate-bug check (introducing known bugs one at a time into a scratch copy) was used to confirm that the tests detect them; for the Obsidian export, 12 such bugs were tried and all were detected.
 
 ---
 
@@ -298,8 +303,44 @@ The suite covers configuration, data and graph semantics, layout, every data che
 | `--hide-domain NAME` | Leave a domain out of every output (repeatable). |
 | `--notxt`, `--nosimple`, `--nogrd` | Skip an output. |
 | `--nodot`, `--nosvg` | Do not keep DOT files (a temporary one is used); stop after the DOT files. |
+| `--obsidian` | Also write the Obsidian vault. Independent of every other option; not affected by `--view`, `--dim` or `--hide-domain`; never written by `--check`. |
 
-Output files: `tech_tree.txt`, `tech_tree_simple.dot/.svg`, `tech_tree_grid[_<view>_<value>].dot/.svg`, in the configured folders.
+Output files: `tech_tree.txt`, `tech_tree_simple.dot/.svg`, `tech_tree_grid[_<view>_<value>].dot/.svg`, in the configured folders; with `--obsidian` also the vault folder.
+
+---
+
+## Obsidian Export
+
+The Tech List can be exported as an Obsidian vault: one Markdown note per technology, linked through its prerequisites. The export is a separate module (`export_obsidian`) next to the renderers. It is not a renderer: it has no layout, no Graphviz and no view.
+
+| ID | Rule | Status |
+|---|---|---|
+| VIS-110 | The Obsidian export is a separate module, switched on by its own command-line flag (`--obsidian`). It does not change any other output. | Established (stated in the task of 2026-12-08) |
+| VIS-111 | The export reads the canonical graph (through `requirement_groups`) and the CSV rows for descriptive text. It keeps no database of its own and does not re-interpret the dependency columns. | Established (stated in the task of 2026-12-08) |
+| VIS-112 | Obsidian formatting (wikilinks, frontmatter, file names) lives only in the export module, never in the canonical graph. | Established (stated in the task of 2026-12-08) |
+| VIS-113 | The export needs no Graphviz and no external Python package. | Established (stated in the task of 2026-12-08) |
+| VIS-114 | `--check` is data-only and writes no vault. `--file` selects the input of the vault export as for every other output. | Established (stated in the task of 2026-12-08) |
+| VIS-115 | One note for every CSV row except cluster rows (`Category = CLUSTER`), whatever its type or category (technologies, facilities, units, placeholders ...). Cluster rows get no note and no link. | Established (stated in the task of 2026-12-08) |
+| VIS-116 | Dependency semantics are those of VIS-040 to VIS-043 and the Dependencies on Clusters section: separate groups are AND, alternatives inside a group are OR; a dependency on a cluster is an OR group of its real members; a dependency of a cluster applies to every member. | Established (stated in the task of 2026-12-08) |
+| VIS-117 | A note links to its prerequisites only. There are no "required by" links; Obsidian's backlinks show them. | Current design |
+| VIS-118 | A note file is named `<Tech_ID> <name>.md`. Unsafe characters are replaced, a colon becomes " -", names are NFC-normalised and cut at 200 bytes (the ID is never cut), names are unique case-insensitively, and every link target exists. A violation stops the export before anything is written. | Current design |
+| VIS-119 | The vault has `README.md`, a technologies folder and an index folder (names in `[obsidian]`, location in `paths.obsidian_dir`). Both folders belong to the export: a `.md` file in them that a run did not write is removed. A run with unchanged data rewrites no file. | Current design |
+| VIS-120 | Frontmatter fields: `tech_id`, `aliases`, `tags`, `domain_code`, `tier`, `domain`, `name`, `type`, `module`, `category`, `path` and `unit_id` (lists), `dependencies`. Sections: Description, Flavour text, Dependencies, Remarks; empty sections are omitted. `aliases`, `tags` and the structured `dependencies` entries (`group`, `mode`, `alternatives`, `via`) go beyond the fields named in the task. | Current design (extension) |
+| VIS-121 | Index notes: All Technologies, Domains, Tiers, Modules, Paths. `Tiers` goes beyond the notes named in the task. | Current design (extension) |
+
+How dependencies appear in a note:
+
+- Each requirement group is a heading, "Requirement group N — required" (one alternative) or "— any one" (several). All groups must be satisfied.
+- A group that comes from a cluster carries an italic line naming the cluster; the frontmatter field `via` repeats it.
+- A group inherited from a dependency of a whole cluster comes after the technology's own groups.
+
+Limitations against the canonical graph:
+
+- The graph view of Obsidian draws every link alike. AND and OR are visible only in the note text and the frontmatter, not in the link graph.
+- "Any one of a cluster" is shown by listing its members and the italic line; the cluster itself is not an object in the vault.
+- Module activation (VIS-042, a module group that becomes obsolete) is not represented in the notes. The notes show the dependencies as written.
+- The index notes link to every technology and so act as hubs in the graph view.
+- The vault is an export. Edits in Obsidian are overwritten by the next run and do not flow back into the CSV.
 
 ---
 
@@ -327,6 +368,8 @@ Nothing in this section is a project requirement.
 | VIS-103 | Should the representative node used for the simple view's cluster arrows follow a better rule than "first member"? | Open |
 | VIS-104 | Should data errors stop a normal run, instead of only being reported by `--check`? | Open |
 | VIS-105 | Exact module activation procedure (MOD-006) affects how module state would be represented in the tooling. | Open |
+| VIS-122 | Are the vault layout, the `--obsidian` flag name, the file name format (VIS-118), export-owned folders with removal of stale notes (VIS-119) and the extensions of VIS-120 and VIS-121 acceptable, or should any change? These were chosen during implementation. | Open |
+| VIS-123 | Should the notes mention which module a group's alternatives belong to, or mark groups that become obsolete without a module (VIS-042)? | Open |
 
 ---
 

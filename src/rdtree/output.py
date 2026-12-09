@@ -22,8 +22,8 @@ def output_suffix(args):
 
 
 def output_files(args):
-    """The five output files of one run, inside the configured
-    directories. Only the grid files carry the view suffix: the simple
+    """The output locations of one run, inside the configured
+    directories (the Obsidian entry is a directory). Only the grid files carry the view suffix: the simple
     view always shows the full tree, whatever --view says."""
 
     suffix = output_suffix(args)
@@ -39,6 +39,7 @@ def output_files(args):
             paths["dot_dir"], f"tech_tree_grid{suffix}.dot"),
         "grid_svg": os.path.join(
             paths["svg_dir"], f"tech_tree_grid{suffix}.svg"),
+        "obsidian": paths["obsidian_dir"],
     }
 
 

@@ -35,11 +35,15 @@ Do **not** automatically read every file in `docs/ai/`. The topic files are inte
 | `11-module-oil.md` | Oil module |
 | `12-module-nuclear.md` | Nuclear module |
 | `13-module-zombie.md` | Zombie module |
-| `20-visualization-code.md` | Code architecture to deliver different visualisation based on a csv technology list |
-| `21-graphviz.md` | Graphviz/SVG generation and visual tree architecture |
-| `30-triplea.md` | TripleA data model and implementation |
+| `20-visualisation-code.md` | Code architecture to deliver different visualisation based on a csv technology list |
+| `21-graphviz-scg.md` | Graphviz/SVG generation and visual tree architecture |
+| `30-triplea.md` | TripleA implementation |
+| `31-triplea-datamodel.md` | TripleA data model |
+| `40-github.md` | Instructions on how to use GitHub repository |
 | `99-open-questions.md` | Cross-topic unresolved questions |
 | `HANDOVER.md` | Temporary current-session handover |
+| `PROJECT-INSTRUCTIONS.md` | Instruction set for the project settings of the AI |
+| `README.md` | This ReadMe |
 
 ---
 

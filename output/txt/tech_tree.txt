@@ -1,5 +1,5 @@
 row  25: R.0.01 - Basic Research Facility
-row  42: E.0.01 - Oil Derrick
+row  45: E.0.01 - Oil Derrick
 
 row   1: A.1.01 - Improved Airframes
 row   2: A.1.02 - Air Transport Doctrine
@@ -15,24 +15,24 @@ row  16: N.1.02 - Extended Range Submarines
 row  17: N.1.03 - Sea mines
 row  18: N.1.04 - Secret submarine harbour
 row  19: N.1.05 - Jet Propulsion
-row  29: M.1.01 - Seaplane base
-row  30: M.1.02 - War Bonds Campaign
-row  31: M.1.03 - Port Efficiency
-row  32: M.1.04 - Lendlease
-row  33: M.1.05 - Supply Chain Optimization
-row  34: M.1.06 - Fuel Efficiency
-row  37: I.1.01 - Germany: Enigma
-row  38: I.1.02 - Basic Espionage
-row  39: I.1.03 - Codebreaking
-row  40: I.1.04 - Propaganda Campaign
-row  42: E.1.01 - Early Radar
-row  43: E.1.02 - Heavy Water Chemistry
-row  44: E.1.03 - Improved AA Procedures
-row  45: E.1.04 - Basic Drilling
-row  46: E.1.05 - Improved Refining
+row  32: M.1.01 - Seaplane base
+row  33: M.1.02 - War Bonds Campaign
+row  34: M.1.03 - Port Efficiency
+row  35: M.1.04 - Lendlease
+row  36: M.1.05 - Supply Chain Optimization
+row  37: M.1.06 - Fuel Efficiency
+row  40: I.1.01 - Germany: Enigma
+row  41: I.1.02 - Basic Espionage
+row  42: I.1.03 - Codebreaking
+row  43: I.1.04 - Propaganda Campaign
+row  45: E.1.01 - Early Radar
+row  46: E.1.02 - Heavy Water Chemistry
+row  47: E.1.03 - Improved AA Procedures
+row  48: E.1.04 - Basic Drilling
+row  49: E.1.05 - Improved Refining
 
 row   1: A.2.01 - Defensive Turrets
-row   2: A.2.02 - Improved scramble (ATC)
+row   2: A.2.02 - Improved scramble (ATC) – Upgraded
 row   3: A.2.03 - Bombing Calibration
 row   4: A.2.04 - Strategic Airship Movement
 row   7: L.2.01 - Czech hedgehogs
@@ -46,32 +46,32 @@ row  16: N.2.02 - Advanced ASW
 row  17: N.2.03 - Torpedos
 row  18: N.2.04 - Gatekeeper systems
 row  25: R.2.01 - University
-row  29: M.2.01 - Standardized Parts
-row  30: M.2.02 - Rail Coordination
-row  31: M.2.03 - Increased Factory Production
-row  32: M.2.04 - Civil Defense Planning
-row  33: M.2.05 - Fuel Logistics
-row  34: M.2.07 - Oil Platform
-row  37: I.2.01 - UK: Alan Turing
-row  38: I.2.02 - Cryptographic Systems
-row  39: I.2.03 - Propaganda Effect on Mobilization
-row  40: I.2.04 - Camouflage
-row  42: E.2.01 - Integrated Air Defense Network
-row  43: E.2.02 - Reactor Theory
-row  44: E.2.03 - Radar Wave Theory
-row  45: E.2.04 - Synthetic Fuel Production
-row  46: E.2.05 - Offshore Extraction
+row  32: M.2.01 - Standardized Parts
+row  33: M.2.02 - Rail Coordination
+row  34: M.2.03 - Increased Factory Production
+row  35: M.2.04 - Civil Defense Planning
+row  36: M.2.05 - Fuel Logistics
+row  37: M.2.07 - Oil Platform
+row  40: I.2.01 - UK: Alan Turing
+row  41: I.2.02 - Cryptographic Systems
+row  42: I.2.03 - Propaganda Effect on Mobilization
+row  43: I.2.04 - Camouflage
+row  45: E.2.01 - Integrated Air Defense Network
+row  46: E.2.02 - Reactor Theory
+row  47: E.2.03 - Radar Wave Theory
+row  48: E.2.04 - Synthetic Fuel Production
+row  49: E.2.05 - Offshore Extraction
 
-row   1: A.3.01 - Air Research Centre
-row   7: L.3.01 - Land Warfare Research Centre
-row  15: N.3.01 - Naval Research Centre
+row   1: A.3.01 - Aviation Research Centre
+row   7: L.3.01 - Land Warfare Studies Centre
+row  15: N.3.01 - Naval Research Laboratory
 row  23: P.3.GO - Germany: Occultism: The Ahnenerbe Institute
-row  29: M.3.01 - Industrial & Logistics Bureau
-row  37: I.3.01 - Intelligence Directorate
-row  42: E.3.01 - Energy & Physics Institute
-row  44: E.3.02 - Advanced Metallurgy
+row  32: M.3.01 - Industrial & Logistics Bureau
+row  40: I.3.01 - Intelligence Directorate
+row  45: E.3.01 - Energy & Physics Institute
+row  47: E.3.02 - Advanced Metallurgy
 
-row   1: A.4.05 - Improved scramble (ATC) – Upgraded
+row   1: A.4.05 - Improved scramble (ATC)
 row   2: A.4.01 - Long-Range Aircraft
 row   3: A.4.02 - Advanced Fighter Development
 row   4: A.4.03 - Paratroopers
@@ -85,23 +85,23 @@ row  17: N.4.03 - Sonar
 row  18: N.4.04 - Armed transports
 row  23: P.4.GO - Germany: Occultism: Expedition to Tibet
 row  25: R.4.01 - CERN: Conseil Européen pour la Recherche Nucléaire
-row  26: R.4.02 - Max Planck Institute
-row  29: M.2.06 - Protected Oil Infrastructure
-row  30: M.4.01 - Strategic Rail Network
-row  31: M.4.02 - Industrial Resource Relocation
-row  32: M.4.03 - Mass Production
-row  33: M.4.04 - War Economy Planning
-row  34: M.4.05 - Advanced Fuel Efficiency
-row  35: M.4.06 - Strategic Fuel Reserves
-row  37: I.4.01 - Espionage Networks
-row  38: I.4.02 - Signals Interception
-row  39: I.4.03 - Stealth Techniques
-row  40: I.4.04 - Resistance Coordination
-row  42: E.4.01 - Reactor Engineering
-row  43: E.4.02 - Rocket Propulsion Theory
-row  44: E.4.03 - Synthetic Oil Expansion
-row  45: E.4.04 - Advanced Drilling
-row  46: E.4.05 - Heavy Armor Production
+row  27: R.4.02 - Maritime Research Intstitute
+row  32: M.2.06 - Protected Oil Infrastructure
+row  33: M.4.01 - Strategic Rail Network
+row  34: M.4.02 - Industrial Resource Relocation
+row  35: M.4.03 - Mass Production
+row  36: M.4.04 - War Economy Planning
+row  37: M.4.05 - Advanced Fuel Efficiency
+row  38: M.4.06 - Strategic Fuel Reserves
+row  40: I.4.01 - Espionage Networks
+row  41: I.4.02 - Signals Interception
+row  42: I.4.03 - Stealth Techniques
+row  43: I.4.04 - Resistance Coordination
+row  45: E.4.01 - Reactor Engineering
+row  46: E.4.02 - Rocket Propulsion Theory
+row  47: E.4.03 - Synthetic Oil Expansion
+row  48: E.4.04 - Advanced Drilling
+row  49: E.4.05 - Heavy Armor Production
 
 row   1: A.5.01 - Jet Engine Theory
 row   2: A.5.02 - Engine Optimization
@@ -123,23 +123,23 @@ row  19: N.5.04 - Offensive Fleet Screening Doctrine
 row  20: N.5.06 - Defensive Fleet Screening Doctrine
 row  21: N.5.05 - Heavy Transport Capacity
 row  23: P.5.GO - Germany: Occultism: Thule Society
-row  25: R.5.01 - M.I.T.: Massachusettes Institute of Technology
-row  26: R.5.02 - 
-row  27: R.5.GO - Germany: Occultism: Reichsarbeitsgemeinschaft
-row  29: M.5.06 - External Oil Resources
-row  30: M.5.01 - Armoured Trains
-row  31: M.5.02 - Industrial Mobilization
-row  32: M.5.03 - Improved Shipyards
-row  33: M.5.04 - Mobile factories
-row  34: M.5.05 - Industrial Expansion
-row  37: I.5.01 - Counterintelligence
-row  38: I.5.02 - Scientific Espionage
-row  39: I.5.03 - Political Influence Operations
-row  40: I.5.04 - Mustering locals
-row  42: E.5.01 - Uranium Processing
-row  43: E.5.02 - Rocket Development Program
-row  44: E.5.03 - Strategic Payload Integration
-row  45: E.5.04 - Recycle Station
+row  25: R.5.01 - Max Planck Institute
+row  27: R.5.02 - T.I.M. - Technology Institute of Manufacturing
+row  29: R.5.GO - Germany: Occultism: Reichsarbeitsgemeinschaft
+row  32: M.5.06 - External Oil Resources
+row  33: M.5.01 - Armoured Trains
+row  34: M.5.02 - Industrial Mobilization
+row  35: M.5.03 - Improved Shipyards
+row  36: M.5.04 - Mobile factories
+row  37: M.5.05 - Industrial Expansion
+row  40: I.5.01 - Counterintelligence
+row  41: I.5.02 - Scientific Espionage
+row  42: I.5.03 - Political Influence Operations
+row  43: I.5.04 - Mustering locals
+row  45: E.5.01 - Uranium Processing
+row  46: E.5.02 - Rocket Development Program
+row  47: E.5.03 - Strategic Payload Integration
+row  48: E.5.04 - Recycle Station
 
 row   1: A.6.01 - Early Jet Fighters
 row   2: A.6.02 - Under the cover of the night
@@ -158,17 +158,18 @@ row  18: N.6.04 - Floating Airfields
 row  19: N.6.05 - Floating Fortresses
 row  20: N.6.06 - Heavy Cruisers
 row  23: P.6.GO - Germany: Occultism: Spear of Longinus
-row  25: R.6.01 - 
-row  26: R.6.02 - 
-row  29: M.6.01 - Express Railway
-row  30: M.6.02 - Megafactories
-row  31: M.6.03 - Advanced Assembly Lines
-row  37: I.6.01 - Counter sabotage
-row  38: I.6.02 - Espionage
-row  39: I.6.03 - Sabotage
-row  40: I.6.04 - Reduced Bombing effect
-row  42: E.6.01 - Advanced Ballistics
-row  43: E.6.02 - Nuclear Delivery
+row  25: R.6.01 - Airborne Science Program
+row  27: R.6.02 - 
+row  29: R.6.03 - Centre for Energy System Intelligence
+row  32: M.6.01 - Express Railway
+row  33: M.6.02 - Megafactories
+row  34: M.6.03 - Advanced Assembly Lines
+row  40: I.6.01 - Counter sabotage
+row  41: I.6.02 - Espionage
+row  42: I.6.03 - Sabotage
+row  43: I.6.04 - Reduced Bombing effect
+row  45: E.6.01 - Advanced Ballistics
+row  46: E.6.02 - Nuclear Delivery
 
 row  18: P.7.FI - Jet Fighters
 row  19: P.7.GA - Germany: Atlantik Wall
@@ -181,7 +182,7 @@ row  25: P.7.SG - Rail Super Gun -  Schwerer Gustav
 row  26: P.7.SU - The Wolfpack: Super Submarines
 row  27: P.7.UK - UK: Global Intelligence Network
 row  28: P.7.US - US: Industrial capacity
-row  42: E.7.01 - Cruise Missile Doctrine
+row  45: E.7.01 - Cruise Missile Doctrine
 
 row  18: P.8.FI - Jet Fighters
 row  19: P.8.GA - Germany: Atlantic Wall Pt. 2

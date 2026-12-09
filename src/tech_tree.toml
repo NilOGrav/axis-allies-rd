@@ -18,6 +18,7 @@ tech_list = "data/research/Axis & Allies Research & Development - tech tree - Te
 txt_dir   = "output/txt"
 svg_dir   = "output/svg"
 dot_dir   = "output/dot"
+obsidian_dir = "output/obsidian"   # the Obsidian vault (--obsidian)
 
 # ── Layout ──────────────────────────────────────────────────────────
 [layout]
@@ -174,6 +175,14 @@ margin   = 30
 band_tiers_from = 1
 band_tiers_to   = 6
 corner_radius   = 12
+
+# ── Obsidian vault export (tech_tree.py --obsidian) ─────────────────
+# Folder names inside the vault (paths.obsidian_dir). Plain names only.
+# Both folders belong to the export: .md files in them that a run did
+# not write are removed. Nothing else in the vault is touched.
+[obsidian]
+entities_folder = "Technologies"   # one note per technology
+index_folder    = "Index"          # generated overview notes
 
 # ── Data checks (tech_tree.py --check) ──────────────────────────────
 # Level per check: "error", "warning" or "off". --check exits with

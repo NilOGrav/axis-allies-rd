@@ -13,6 +13,7 @@ import sys
 from rdtree import settings
 from rdtree.check import exit_status, format_report, run_checks
 from rdtree.data import build_graph, check_domain_config, load_data
+from rdtree.export_obsidian import export_vault
 from rdtree.layout import resolve_layout
 from rdtree.output import output_files, resolve_targets
 from rdtree.render_dot import render_simple_svg
@@ -141,6 +142,19 @@ def parse_args(argv=None):
         help="Skip the grid neato renderer entirely.",
     )
 
+    # --- Obsidian vault ---
+    parser.add_argument(
+        "--obsidian",
+        action="store_true",
+        help=(
+            "Also export the Tech List as an Obsidian vault: one "
+            "Markdown note per technology plus index notes, in "
+            "paths.obsidian_dir. Always the full tree: not affected "
+            "by --view, --dim or --hide-domain. Combine with --notxt "
+            "--nodot --nosvg to write only the vault."
+        ),
+    )
+
     return parser.parse_args(argv)
 
 
@@ -176,6 +190,20 @@ def main(argv=None):
     graph = build_graph(rows)
 
     check_domain_config(graph, settings.domain_order)
+
+    # ── Obsidian vault (full tree; no view or layout involved) ───
+    # Runs on the canonical graph before any view is applied.
+    if args.obsidian:
+        summary = export_vault(
+            rows, graph, files["obsidian"], os.path.basename(csv_path)
+        )
+        print(
+            f"Obsidian: {summary['notes']} notes and "
+            f"{summary['index_notes']} index notes in "
+            f"{files['obsidian']} ({summary['written']} written, "
+            f"{summary['unchanged']} unchanged, "
+            f"{summary['removed']} removed)"
+        )
 
     graph = apply_view(graph)
 

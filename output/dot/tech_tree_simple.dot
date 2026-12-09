@@ -13,14 +13,14 @@ subgraph cluster_A_2 {
 label="Air - Tier 2";
 graph [style="rounded,filled,dashed", color="black", penwidth=1.5, margin=30, fillcolor="#a9bed1"];
 "A.2.01" [label="A.2.01\nDefensive Turrets", shape="box", style="rounded,filled", color="#555555", penwidth=2, fillcolor="#cfe8ff"];
-"A.2.02" [label="A.2.02\nImproved scramble (ATC)", shape="box", style="rounded,filled", color="#555555", penwidth=2, fillcolor="#cfe8ff"];
+"A.2.02" [label="A.2.02\nImproved scramble (ATC) – Upgraded", shape="box", style="rounded,filled", color="#555555", penwidth=2, fillcolor="#cfe8ff"];
 "A.2.03" [label="A.2.03\nBombing Calibration", shape="doubleoctagon", style="rounded,filled", color="#555555", penwidth=2, fillcolor="#cfe8ff"];
 "A.2.04" [label="A.2.04\nStrategic Airship Movement", shape="box", style="rounded,filled", color="#555555", penwidth=2, fillcolor="#cfe8ff"];
 }
 subgraph cluster_A_4 {
 label="Air - Tier 4";
 graph [style="rounded,filled,dashed", color="black", penwidth=1.5, margin=30, fillcolor="#a9bed1"];
-"A.4.05" [label="A.4.05\nImproved scramble (ATC) – Upgraded", shape="box", style="rounded,filled", color="#555555", penwidth=2, fillcolor="#cfe8ff"];
+"A.4.05" [label="A.4.05\nImproved scramble (ATC)", shape="box", style="rounded,filled", color="#555555", penwidth=2, fillcolor="#cfe8ff"];
 "A.4.01" [label="A.4.01\nLong-Range Aircraft", shape="doubleoctagon", style="rounded,filled", color="#555555", penwidth=2, fillcolor="#cfe8ff"];
 "A.4.02" [label="A.4.02\nAdvanced Fighter Development", shape="box", style="rounded,filled", color="#555555", penwidth=2, fillcolor="#cfe8ff"];
 "A.4.03" [label="A.4.03\nParatroopers", shape="box", style="rounded,filled", color="#555555", penwidth=2, fillcolor="#cfe8ff"];
@@ -29,7 +29,7 @@ graph [style="rounded,filled,dashed", color="black", penwidth=1.5, margin=30, fi
 subgraph cluster_A_3 {
 label="Air - Tier 3";
 graph [style="rounded,filled,dashed", color="black", penwidth=1.5, margin=30, fillcolor="#a9bed1"];
-"A.3.01" [label="A.3.01\nAir Research Centre", shape="box", style="rounded,filled", peripheries=2, color="#555555", penwidth=2, fillcolor="#cfe8ff"];
+"A.3.01" [label="A.3.01\nAviation Research Centre", shape="box", style="rounded,filled", peripheries=2, color="#555555", penwidth=2, fillcolor="#cfe8ff"];
 }
 subgraph cluster_A_5 {
 label="Air - Tier 5";
@@ -56,26 +56,27 @@ graph [style="rounded,filled,dashed", color="black", penwidth=1.5, margin=30, fi
 subgraph cluster_R_2 {
 label="Research - Tier 2";
 graph [style="rounded,filled,dashed", color="black", penwidth=1.5, margin=30, fillcolor="#d1b6d0"];
-"R.2.01" [label="R.2.01\nUniversity", shape="box", style="rounded,filled", color="#555555", penwidth=2, fillcolor="#ffdefe"];
+"R.2.01" [label="R.2.01\nUniversity", shape="box", style="rounded,filled", peripheries=2, color="#555555", penwidth=2, fillcolor="#ffdefe"];
 }
 subgraph cluster_R_4 {
 label="Research - Tier 4";
 graph [style="rounded,filled,dashed", color="black", penwidth=1.5, margin=30, fillcolor="#d1b6d0"];
-"R.4.01" [label="R.4.01\nCERN: Conseil Européen pour la Recherche Nucléaire", shape="box", style="rounded,filled", color="#555555", penwidth=2, fillcolor="#ffdefe"];
-"R.4.02" [label="R.4.02\nMax Planck Institute", shape="box", style="rounded,filled", color="#555555", penwidth=2, fillcolor="#ffdefe"];
+"R.4.01" [label="R.4.01\nCERN: Conseil Européen pour la Recherche Nucléaire", shape="box", style="rounded,filled", peripheries=2, color="#555555", penwidth=2, fillcolor="#ffdefe"];
+"R.4.02" [label="R.4.02\nMaritime Research Intstitute", shape="box", style="rounded,filled", peripheries=2, color="#555555", penwidth=2, fillcolor="#ffdefe"];
 }
 subgraph cluster_R_5 {
 label="Research - Tier 5";
 graph [style="rounded,filled,dashed", color="black", penwidth=1.5, margin=30, fillcolor="#d1b6d0"];
-"R.5.01" [label="R.5.01\nM.I.T.: Massachusettes Institute of Technology", shape="box", style="rounded,filled", color="#555555", penwidth=2, fillcolor="#ffdefe"];
-"R.5.02" [label="R.5.02\n", shape="box", style="rounded,filled", color="#555555", penwidth=2, fillcolor="#ffdefe"];
+"R.5.01" [label="R.5.01\nMax Planck Institute", shape="box", style="rounded,filled", peripheries=2, color="#555555", penwidth=2, fillcolor="#ffdefe"];
+"R.5.02" [label="R.5.02\nT.I.M. - Technology Institute of Manufacturing", shape="box", style="rounded,filled", peripheries=2, color="#555555", penwidth=2, fillcolor="#ffdefe"];
 "R.5.GO" [label="R.5.GO\nGermany: Occultism: Reichsarbeitsgemeinschaft", shape="box", style="rounded,filled", color="#555555", penwidth=2, fillcolor="#ffdefe"];
 }
 subgraph cluster_R_6 {
 label="Research - Tier 6";
 graph [style="rounded,filled,dashed", color="black", penwidth=1.5, margin=30, fillcolor="#d1b6d0"];
-"R.6.01" [label="R.6.01\n", shape="box", style="rounded,filled", color="#555555", penwidth=2, fillcolor="#ffdefe"];
-"R.6.02" [label="R.6.02\n", shape="box", style="rounded,filled", color="#555555", penwidth=2, fillcolor="#ffdefe"];
+"R.6.01" [label="R.6.01\nAirborne Science Program", shape="box", style="rounded,filled", peripheries=2, color="#555555", penwidth=2, fillcolor="#ffdefe"];
+"R.6.02" [label="R.6.02\n", shape="box", style="rounded,filled", peripheries=2, color="#555555", penwidth=2, fillcolor="#ffdefe"];
+"R.6.03" [label="R.6.03\nCentre for Energy System Intelligence", shape="box", style="rounded,filled", peripheries=2, color="#555555", penwidth=2, fillcolor="#ffdefe"];
 }
 subgraph cluster_E_0 {
 label="Energy - Tier 0";
@@ -254,7 +255,7 @@ graph [style="rounded,filled,dashed", color="black", penwidth=1.5, margin=30, fi
 subgraph cluster_L_3 {
 label="Land - Tier 3";
 graph [style="rounded,filled,dashed", color="black", penwidth=1.5, margin=30, fillcolor="#b1c6b1"];
-"L.3.01" [label="L.3.01\nLand Warfare Research Centre", shape="box", style="rounded,filled", peripheries=2, color="#555555", penwidth=2, fillcolor="#d9f2d9"];
+"L.3.01" [label="L.3.01\nLand Warfare Studies Centre", shape="box", style="rounded,filled", peripheries=2, color="#555555", penwidth=2, fillcolor="#d9f2d9"];
 }
 subgraph cluster_L_4 {
 label="Land - Tier 4";
@@ -315,7 +316,7 @@ graph [style="rounded,filled,dashed", color="black", penwidth=1.5, margin=30, fi
 subgraph cluster_N_3 {
 label="Naval - Tier 3";
 graph [style="rounded,filled,dashed", color="black", penwidth=1.5, margin=30, fillcolor="#d1c6a7"];
-"N.3.01" [label="N.3.01\nNaval Research Centre", shape="box", style="rounded,filled", peripheries=2, color="#555555", penwidth=2, fillcolor="#fff2cc"];
+"N.3.01" [label="N.3.01\nNaval Research Laboratory", shape="box", style="rounded,filled", peripheries=2, color="#555555", penwidth=2, fillcolor="#fff2cc"];
 }
 subgraph cluster_N_4 {
 label="Naval - Tier 4";
@@ -396,7 +397,7 @@ graph [style="rounded,filled,dashed", color="black", penwidth=1.5, margin=30, fi
 { rank=same; "A.3.01" "E.3.01" "E.3.02" "M.3.01" "I.3.01" "L.3.01" "N.3.01" "P.3.GO"; }
 { rank=same; "A.4.05" "A.4.01" "A.4.02" "A.4.03" "A.4.04" "R.4.01" "R.4.02" "E.4.01" "E.4.02" "E.4.03" "E.4.04" "E.4.05" "M.2.06" "M.4.01" "M.4.02" "M.4.03" "M.4.04" "M.4.05" "M.4.06" "I.4.01" "I.4.02" "I.4.03" "I.4.04" "L.4.01" "L.4.02" "L.4.03" "N.4.01" "N.4.02" "N.4.03" "N.4.04" "P.4.GO"; }
 { rank=same; "A.5.01" "A.5.02" "A.5.03" "A.5.04" "A.5.05" "R.5.01" "R.5.02" "E.5.01" "E.5.02" "E.5.03" "E.5.04" "M.5.06" "M.5.01" "M.5.02" "M.5.03" "M.5.04" "M.5.05" "I.5.01" "I.5.02" "I.5.03" "I.5.04" "L.5.01" "L.5.02" "L.5.03" "L.5.04" "L.5.05" "L.5.06" "L.5.07" "N.2.05" "N.5.01" "N.5.02" "N.5.03" "N.5.04" "N.5.06" "N.5.05" "P.5.GO" "R.5.GO"; }
-{ rank=same; "A.6.01" "A.6.02" "A.6.03" "A.6.04" "R.6.01" "R.6.02" "E.6.01" "E.6.02" "M.6.01" "M.6.02" "M.6.03" "I.6.01" "I.6.02" "I.6.03" "I.6.04" "L.6.01" "L.6.02" "L.6.03" "L.6.04" "L.6.05" "L.6.06" "N.6.01" "N.6.02" "N.6.03" "N.6.04" "N.6.05" "N.6.06" "P.6.GO"; }
+{ rank=same; "A.6.01" "A.6.02" "A.6.03" "A.6.04" "R.6.01" "R.6.02" "R.6.03" "E.6.01" "E.6.02" "M.6.01" "M.6.02" "M.6.03" "I.6.01" "I.6.02" "I.6.03" "I.6.04" "L.6.01" "L.6.02" "L.6.03" "L.6.04" "L.6.05" "L.6.06" "N.6.01" "N.6.02" "N.6.03" "N.6.04" "N.6.05" "N.6.06" "P.6.GO"; }
 { rank=same; "E.7.01" "P.7.FI" "P.7.GA" "P.7.GL" "P.7.GO" "P.7.JP" "P.7.NU" "P.7.RU" "P.7.SG" "P.7.SU" "P.7.UK" "P.7.US"; }
 { rank=same; "P.8.FI" "P.8.GA" "P.8.GL" "P.8.GO" "P.8.JP" "P.8.NU" "P.8.RU" "P.8.SG" "P.8.SU" "P.8.UK" "P.8.US"; }
 { rank=same; "P.9.NU"; }

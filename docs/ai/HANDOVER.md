@@ -1,12 +1,12 @@
 # AI Handover
 
-Last updated: 2026-11-07
+Last updated: 2026-12-09
 
 ## Purpose
 
 This file provides the **current session handover** for the next AI working on the Axis & Allies R&D project.
 
-It is intentionally temporary and should not become a second source of truth for the project's rules or technology data.
+It is intentionally temporary and must not become a second source of truth for the project's rules or technology data.
 
 For the permanent AI-memory structure, read:
 
@@ -17,135 +17,47 @@ For the permanent AI-memory structure, read:
 
 ## Project
 
-**Axis & Allies 1940 Global R&D / Technology Tree**
-
-The project develops a modular R&D system for Axis & Allies 1940, including:
-
-- research mechanics;
-- technology trees;
-- technological paths;
-- domains;
-- Research Centres and other facilities;
-- strategic resources;
-- units and capabilities;
-- optional modules;
-- Graphviz/SVG visualisation;
-- eventual TripleA implementation.
-
-The system is intended to support the applicable Global 1940 variants, including the Halifax variant.
+**Axis & Allies 1940 Global R&D / Technology Tree**: a modular R&D system for Axis & Allies 1940 (Global 1940 and the Halifax variant), with research mechanics, technology trees, paths, domains, Research Centres and facilities, resources, optional modules (Oil, Nuclear, Zombies), visualisation tooling and an eventual TripleA implementation.
 
 ---
 
 ## Source of truth
 
-The **CSV files are the authoritative source for the current rules, design principles, and technology definitions**.
+The **CSV files in `data/research/` are authoritative** for the current rules, design principles and technology definitions. The Tech List CSV drives all tooling.
 
-When working on the project:
-
-> **Do not reconstruct rules or technology data from this handover or from AI memory when the authoritative CSV contains the relevant information.**
-
-The AI-memory files exist to provide context, architecture, history, terminology, decisions, and pointers to the authoritative project data.
-
-If an AI-memory document conflicts with the current authoritative CSV data, the CSV takes precedence.
-
-The current ODS/design documents may provide additional design context, but the current CSV data should be treated as authoritative for the corresponding rules, design principles, and technology definitions.
+Do not reconstruct rules or technology data from this handover or from AI memory when the CSV contains them. Do not copy detailed rules, costs, prerequisites or technology definitions into this file.
 
 ---
 
-## Important working principle
+## Where the last session stopped (2026-12-08 / 2026-12-09)
 
-Do not duplicate detailed rules or technology definitions here.
+### Repository state
 
-For example, this file should **not** maintain:
+- The repository HEAD seen by the last session was `b1b0cdb` ("Tech list ready", 2026-12-05): the tooling in `src/` and 97 tests, all passing, **without** the Obsidian export.
+- The owner applied the delivered changes to a local repository and tested the Obsidian export: it works. The local changes (code, tests, `src/README.md`, the updated `docs/ai/20-visualisation-code.md`, `docs/ai/README.md`, the new `docs/ai/99-open-questions.md`) were **not yet pushed** when this handover was written.
+- If `src/rdtree/export_obsidian.py` is absent from the remote repository, the push has not happened yet. Check before assuming it exists.
 
-- research costs;
-- research resolution tables;
-- technology prerequisites;
-- technology effects;
-- facility statistics;
-- resource values;
-- unit effects;
-- technology IDs and definitions.
+### Work delivered in the last session (Current design, implemented and tested, awaiting the owner's review)
 
-Those belong to the authoritative project data.
+**Obsidian vault export**, switched on with `python src/tech_tree.py --obsidian`:
 
-This prevents the AI-memory system from becoming stale when the design changes.
+- New `src/rdtree/export_obsidian.py`; new `data.requirement_groups(graph)`, which states what each technology requires as AND groups of OR alternatives, derived from the canonical graph; new config keys `paths.obsidian_dir` and the `[obsidian]` section (`entities_folder`, `index_folder`) in `tech_tree.toml` and `tests/fixtures/test.toml`; new `tests/test_obsidian.py`; updated `src/README.md`.
+- Result on the Tech List of 2026-12-05: 175 notes (every row except the 30 cluster rows) plus 5 index notes and a vault README.
+- Dependencies in a note: each DepGroup is a requirement group (AND); `|` inside a group is "any one" (OR); a dependency on a cluster is an "any one" group of its real members; a dependency of a cluster is repeated in every member. Links point to prerequisites only.
+- Verification: 148 tests pass (97 existing, 51 new); 8 CLI scenarios produce byte-identical files before and after the change; on the real data the prerequisite links equal the pairs expanded from the graph edges; 12 deliberately introduced bugs were all caught.
+- The owner ran the export and reports that it works. The AI session itself only checked the structure (links, YAML parsed with PyYAML, which is optional) and never opened the vault in Obsidian. The owner's review of the design points below is still outstanding.
 
----
+Permanent knowledge of this work lives in `docs/ai/20-visualisation-code.md` (VIS-110 to VIS-123) and `src/README.md`.
 
-## Current work context
+### Established vs. chosen during implementation
 
-The project has been developing the AI-memory / handover structure itself.
+- **Established (stated in the task):** a separate module with its own flag; the canonical graph is reused and no second database exists; no Obsidian formatting in the graph; no Graphviz or external Python dependency; `--check` writes no vault; cluster rows get no note or link; AND between groups, OR inside a group, a cluster dependency is an OR over its members.
+- **Current design, chosen without the owner's explicit decision (VIS-122, Open):** the `--obsidian` flag name; the vault layout (`Technologies/`, `Index/`, `README.md`); the file name `<Tech_ID> <name>.md` with a colon turned into " -"; links to prerequisites only; the export owning its two folders and removing stale `.md` files there; the extras `aliases`, `tags`, structured `dependencies` entries and a `Tiers` index note; a duplicate Tech_ID giving a warning with the later row winning.
+- **Open:** VIS-123 (should notes show module-dependent or obsolete groups, VIS-042?). The older open items VIS-100 to VIS-105 remain open.
 
-The agreed permanent structure is:
+### Documentation clean-up (done by the owner)
 
-```text
-docs/ai/
-├── README.md
-├── 00-project-context.md
-├── 01-research-system.md
-├── 02-technology-tree.md
-├── 03-resources.md
-├── 04-facilities.md
-├── 05-graphviz.md
-├── 06-triplea.md
-├── 07-modules.md
-├── 08-oil.md
-├── 09-nuclear.md
-├── 10-zombie.md
-├── 99-open-questions.md
-└── HANDOVER.md
-```
-
-`README.md` defines the purpose, authority hierarchy, status vocabulary, and update rules for this system.
-
-The numbered files are the permanent topic-based project memory.
-
-`HANDOVER.md` is the temporary session bridge.
-
----
-
-## Current architectural context
-
-The project has evolved beyond a simple technology list into a connected data model involving technologies, facilities, resources, research eligibility, paths, domains, modules, and implementation.
-
-Important architectural distinctions include:
-
-- technology;
-- resource;
-- facility;
-- Research Centre;
-- technological path;
-- domain;
-- module.
-
-These should not be silently collapsed into one another.
-
-The permanent topic files contain the relevant architectural context. Check those files rather than reconstructing the architecture from this handover.
-
----
-
-## Terminology
-
-Use the **current terminology in the authoritative project data**.
-
-Do not rely on terminology appearing in older conversations, older AI-memory text, or previous handovers if the current data uses different terminology.
-
-In particular, terminology changes should be made in the authoritative source first and then reflected in the AI-memory documentation where appropriate.
-
----
-
-## Current unresolved work
-
-The project contains a number of areas that have been discussed but may still require explicit resolution.
-
-The authoritative status should be checked in:
-
-```text
-docs/ai/99-open-questions.md
-```
-
-Do not resolve an open question merely because a plausible solution exists.
+The inconsistencies found in `docs/ai/` (references to a missing `99-open-questions.md`, topic-table names that differ from the real file names, a stale file structure in the old handover) were fixed in `docs/ai/README.md`. `docs/ai/99-open-questions.md` now exists as a first draft; the Open Questions table of `20-visualisation-code.md` remains the detailed source for the tooling questions.
 
 ---
 
@@ -154,43 +66,30 @@ Do not resolve an open question merely because a plausible solution exists.
 Before making a substantive project change:
 
 1. Read `docs/ai/README.md`.
-2. Identify the relevant topic.
-3. Read the relevant topic file(s).
-4. Check the authoritative CSV data.
-5. Check the relevant implementation files if the task concerns code.
-6. Distinguish established decisions from open questions and proposals.
-7. Make the requested change.
-8. Update the relevant permanent AI-memory topic if the project state materially changed.
-9. Update this `HANDOVER.md` if the change is relevant to the next session.
-
-Do not use this file as a substitute for checking the authoritative project data.
+2. Identify the relevant topic and read its file(s); for tooling these are `20-visualisation-code.md` and `21-graphviz-svg.md`.
+3. Check the authoritative CSV data.
+4. For code, read `src/README.md` and run `python -m unittest discover -s tests` before and after a change.
+5. Distinguish established decisions, current design, proposals and open questions.
+6. Make the requested change.
+7. Update the relevant permanent topic file if the project state materially changed.
+8. Update this `HANDOVER.md` if the change matters for the next session.
 
 ---
 
 ## Next intended work
 
-The next AI should continue from the actual current repository state and the user's latest request.
+No work is fixed; continue from the owner's latest request. Pending items, in no priority order:
 
-When a session completes a meaningful piece of work:
-
-- update the relevant permanent topic file;
-- update `99-open-questions.md` if an open question was resolved or changed;
-- replace this handover with a concise summary of the new session state.
+- The owner tests the Obsidian export, then decides on VIS-122 and VIS-123; the code is then merged and pushed.
+- Fill `99-open-questions.md` with the open design questions of the other topics; it currently only lists the tooling questions.
+- Exploration items in `20-visualisation-code.md`: blueprint-style technology cards, an interactive website, a TripleA module, a JSON export of the canonical graph (VIS-090 to VIS-094). None of them is a requirement yet.
 
 ---
 
 ## Handover maintenance
 
-This file should remain short enough to be useful.
+Keep this file short. When information here becomes permanent project knowledge, move it to the appropriate topic file and remove the duplicate.
 
-When information in this file becomes permanent project knowledge:
-
-1. Move the information to the appropriate topic file.
-2. Remove the duplicated detail from `HANDOVER.md`.
-3. Leave only the information needed to orient the next session.
-
-The objective is:
-
-> **Permanent topic files remember the project.  
-> `HANDOVER.md` remembers where the last session left off.  
+> **Permanent topic files remember the project.
+> `HANDOVER.md` remembers where the last session left off.
 > The authoritative CSVs define the current rules and technology data.**

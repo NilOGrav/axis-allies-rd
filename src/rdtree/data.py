@@ -398,3 +398,100 @@ def check_domain_config(graph, configured_names):
                 f"config; it is placed after the configured domains "
                 f"and uses the default colour."
             )
+
+
+# ── Requirement groups (for exports that list prerequisites) ────────
+
+def cluster_label(graph, endpoint):
+    """Readable name of the cluster an endpoint stands for, for
+    example "Air tier 2". None for an endpoint that is a single node."""
+
+    if endpoint["cluster"] is None:
+        return None
+
+    domain, cluster_id = endpoint["cluster"]
+    tier = graph["domains"][domain]["clusters"][cluster_id]["tier"]
+
+    return f"{domain} tier {tier}"
+
+
+def requirement_groups(graph):
+    """What each real technology requires, read from the canonical
+    graph, as {tech_id: [group, ...]}.
+
+    Groups are ANDed with each other; the alternatives inside one
+    group are ORed. A group is a dict:
+
+        alternatives   real technology IDs; any one satisfies it
+        from_clusters  labels of clusters that contributed members
+        only_clusters  True when the group consists of cluster
+                       members only (no individually named node)
+        gate_for       None for the technology's own dependency; for
+                       a dependency placed on a whole cluster (every
+                       member requires it) the label of that cluster
+
+    A dependency on a cluster means any one of its members, so a
+    cluster source contributes all its members to one OR group. A
+    dependency placed on a cluster as the target applies to every
+    member of that cluster.
+
+    Edges are grouped exactly as build_graph made them: the edges of
+    one OR cell share an or_group_id, every other edge is a group of
+    its own. No second interpretation of the CSV happens here.
+    """
+
+    collected = {}  # (key, target_tech) -> group in progress
+    order = {}      # tech_id -> [keys in first-seen order]
+
+    for position, edge in enumerate(graph["edges"]):
+        target = edge["target"]
+        key = (
+            ("or", edge["or_group_id"])
+            if edge["or_group_id"] is not None
+            else ("edge", position)
+        )
+
+        for tech_id in target["members"]:
+            slot = (key, tech_id)
+
+            if slot not in collected:
+                collected[slot] = {
+                    "alternatives": [],
+                    "from_clusters": [],
+                    "only_clusters": True,
+                    "gate_for": cluster_label(graph, target),
+                    "_position": position,
+                }
+                order.setdefault(tech_id, []).append(slot)
+
+            group = collected[slot]
+            source = edge["source"]
+            label = cluster_label(graph, source)
+
+            if label is None:
+                group["only_clusters"] = False
+            elif label not in group["from_clusters"]:
+                group["from_clusters"].append(label)
+
+            for member in source["members"]:
+                if member not in group["alternatives"]:
+                    group["alternatives"].append(member)
+
+    result = {}
+
+    for tech_id, node in graph["nodes"].items():
+        if node["category"] == "CLUSTER":
+            continue
+
+        groups = [collected[slot] for slot in order.get(tech_id, [])]
+        # Own dependencies first, then those inherited from a gate on
+        # the cluster; each in the order of the CSV.
+        groups.sort(
+            key=lambda g: (g["gate_for"] is not None, g["_position"])
+        )
+        result[tech_id] = [
+            {k: v for k, v in g.items() if k != "_position"}
+            for g in groups
+        ]
+
+    return result
