@@ -11,10 +11,14 @@
             "id": "810bae0284edb0e3",
             "type": "leaf",
             "state": {
-              "type": "graph",
-              "state": {},
-              "icon": "lucide-git-fork",
-              "title": "Graph view"
+              "type": "markdown",
+              "state": {
+                "file": "Technologies/A.4.03 Paratroopers.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "A.4.03 Paratroopers"
             }
           }
         ]
@@ -183,6 +187,11 @@
   },
   "active": "810bae0284edb0e3",
   "lastOpenFiles": [
+    "Technologies/A.4.02 Advanced Fighter Development.md",
+    "Technologies/A.4.01 Long-Range Aircraft.md",
+    "Technologies/A.3.01 Aviation Research Centre.md",
+    "Technologies/A.2.04 Strategic Airship Movement.md",
+    "Technologies/A.1.01 Improved Airframes.md",
     "Technologies/I.5.01 Counterintelligence.md",
     "Technologies/A.6.03 Under the Radar.md",
     "Index/Domains.md",
