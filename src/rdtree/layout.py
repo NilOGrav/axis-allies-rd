@@ -2,6 +2,19 @@
 column (tier) and a row. Knows nothing about Graphviz.
 """
 
+from . import settings
+
+
+def node_rows(graph, tech_id):
+    """Number of virtual rows a node occupies: the 'rows' setting of
+    its category's [node_views] entry (DEFAULT for a category without
+    one), the same entry apply_view styles the node with."""
+
+    category = graph["nodes"][tech_id]["category"]
+    view = settings.node_views.get(category, settings.node_views["DEFAULT"])
+
+    return view["rows"]
+
 
 def clusters_for_tier(graph, domain, tier):
     """Return the clusters for a domain that belong to a tier."""
@@ -138,9 +151,9 @@ def resolve_layout(graph, layout):
 def compute_max_cluster_sizes_per_domain(graph, tier_filter=None):
     """Return the largest visible cluster row-height per domain.
 
-    RCENTRE nodes occupy 2 virtual rows each; all other nodes
-    occupy 1. This count is used to pad smaller clusters so every
-    cluster in a domain occupies the same number of virtual rows,
+    A node occupies as many virtual rows as its category's 'rows'
+    setting (node_rows). This count is used to pad smaller clusters
+    so every cluster in a domain occupies the same number of virtual rows,
     creating consistent horizontal domain bands in the grid.
 
     tier_filter: optional set of tier strings. When provided only
@@ -162,8 +175,7 @@ def compute_max_cluster_sizes_per_domain(graph, tier_filter=None):
                 continue
 
             cluster_rows = sum(
-                2 if graph["nodes"][tid]["category"] == "RCENTRE"
-                else 1
+                node_rows(graph, tid)
                 for tid in cluster_data["nodes"]
                 if graph["nodes"][tid]["view"].get("visible", True)
             )
@@ -253,8 +265,7 @@ def calculate_node_positions(graph, resolved_layout):
 
     def count_rows(nodes):
         return sum(
-            2 if graph["nodes"][tid]["category"] == "RCENTRE" else 1
-            for tid in nodes
+            node_rows(graph, tid) for tid in nodes
         )
 
     def place_nodes(nodes, column, start_r):
@@ -262,19 +273,17 @@ def calculate_node_positions(graph, resolved_layout):
         r = start_r
         for tid in nodes:
             node_positions[tid] = {"column": column, "row": r}
-            r += 2 if graph["nodes"][tid]["category"] == "RCENTRE" else 1
+            r += node_rows(graph, tid)
         return r
 
     def mark_occupied(nodes, start_r, occupied):
-        """Add node rows (and RCENTRE reserved rows) to the occupied set."""
+        """Add every row a node covers (more than one for a node
+        whose category has rows > 1) to the occupied set."""
         r = start_r
         for tid in nodes:
-            occupied.add(r)
-            if graph["nodes"][tid]["category"] == "RCENTRE":
-                occupied.add(r + 1)
-                r += 2
-            else:
-                r += 1
+            height = node_rows(graph, tid)
+            occupied.update(range(r, r + height))
+            r += height
 
     # ─────────────────────────────────────────────────────────────
 
@@ -305,9 +314,9 @@ def calculate_node_positions(graph, resolved_layout):
                         row       += 1
                         rows_used += 1
                         node_positions[tid] = {"column": column, "row": row}
-                        if graph["nodes"][tid]["category"] == "RCENTRE":
-                            row       += 1
-                            rows_used += 1
+                        extra      = node_rows(graph, tid) - 1
+                        row       += extra
+                        rows_used += extra
 
                     row += max(0, early_max - rows_used) + row_offset
 

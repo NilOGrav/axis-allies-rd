@@ -8,6 +8,7 @@ import re
 import subprocess
 
 from . import settings
+from .layout import node_rows
 from .render_dot import format_dot_attrs
 from .svg_postprocess import add_cluster_boxes_to_svg
 from .util import blend_to_white, darken_color
@@ -54,15 +55,13 @@ def build_neato_model(graph, resolved_layout, boxes):
 
     # --- Nodes ---
 
-    # RCENTRE nodes are rendered at 2× height, centred between
-    # their virtual row and the reserved row below it.
-    # calculate_node_positions() already advances 2 rows for each
-    # RCENTRE, so subsequent nodes in the same cluster naturally
-    # start below the full height of the research centre box.
-    rcentre_height = (
-        2 * settings.dot_view["node"]["height"]
-        + settings.dot_view["graph"]["nodesep"]
-    )
+    # A node of more than one row (its category's 'rows' setting) is
+    # drawn X * node height + (X - 1) * nodesep high, centred on the X
+    # virtual rows it occupies, so it lines up with X stacked normal
+    # nodes. calculate_node_positions() already advances X rows for
+    # it, so the next node in the same cluster starts below it.
+    node_height = settings.dot_view["node"]["height"]
+    nodesep = settings.dot_view["graph"]["nodesep"]
 
     neato_nodes = {}
 
@@ -84,11 +83,13 @@ def build_neato_model(graph, resolved_layout, boxes):
             if k != "visible"
         }
 
-        if node["category"] == "RCENTRE":
-            # Centre shifted half a row down to sit in the middle
-            # of the 2 virtual rows reserved for this node.
-            y = -(position["row"] + 0.5) * row_spacing
-            node_view["height"] = rcentre_height
+        rows = node_rows(graph, tech_id)
+
+        if rows > 1:
+            # Centre shifted (rows - 1) / 2 rows down, to the middle
+            # of the rows reserved for this node.
+            y = -(position["row"] + (rows - 1) / 2) * row_spacing
+            node_view["height"] = rows * node_height + (rows - 1) * nodesep
             node_view["width"] = settings.dot_view["node"]["width"]
             node_view["fixedsize"] = True
         else:
@@ -264,7 +265,7 @@ def run_neato(dot_file, svg_file):
 def cluster_row_span(graph, resolved_layout, node_ids):
     """First and last virtual row occupied by a set of laid-out nodes.
 
-    An RCENTRE occupies two rows. Uses the positions fixed at layout
+    A node occupies node_rows() rows. Uses the positions fixed at layout
     time, so the result does not change when a view filter hides
     nodes afterwards. Returns None if none of the nodes was placed.
     """
@@ -279,9 +280,7 @@ def cluster_row_span(graph, resolved_layout, node_ids):
             continue
 
         rows.append(position["row"])
-
-        if graph["nodes"][tech_id]["category"] == "RCENTRE":
-            rows.append(position["row"] + 1)
+        rows.append(position["row"] + node_rows(graph, tech_id) - 1)
 
     if not rows:
         return None

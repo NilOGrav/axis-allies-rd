@@ -12,10 +12,15 @@ SRC = os.path.join(ROOT, "src")
 REAL_CONFIG = os.path.join(SRC, "tech_tree.toml")
 CONFIG = os.path.join(HERE, "fixtures", "test.toml")  # frozen, see test.toml
 MINI = os.path.join(HERE, "fixtures", "mini.csv")
+DOMAINS = os.path.join(HERE, "fixtures", "domains.csv")  # Domains sheet of MINI
 GOLDEN = os.path.join(HERE, "golden")
 REAL = os.path.join(
     ROOT, "data", "research",
     "Axis & Allies Research & Development - tech tree - Tech List.csv",
+)
+REAL_DOMAINS = os.path.join(
+    ROOT, "data", "research",
+    "Axis & Allies Research & Development - tech tree - Domains.csv",
 )
 
 if SRC not in sys.path:

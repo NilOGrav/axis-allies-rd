@@ -32,11 +32,13 @@ The current technology model uses eight domains:
 - A — Air
 - L — Land
 - N — Naval
-- I — Intelligence
-- E — Energy And Physics
-- L&I — Logistics And Industry
 - P — Programs
-- R — Resource
+- R — Research
+- M — Manufacturing
+- I — Intelligence
+- E — Energy
+
+The Domains sheet (`Domains.csv`) is authoritative for the codes, names and definitions. The older names `Energy And Physics`, `Logistics And Industry` (code `L&I`) and `Resource` are **Historical**. See `03-domain-design.md`.
 
 Domain represents the technology's **primary technological identity**, not every subject with which it interacts.
 

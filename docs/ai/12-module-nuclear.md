@@ -98,9 +98,8 @@ A technology may therefore introduce a new nuclear facility/unit/capability, mod
 
 The following points remain unresolved and must not be treated as final:
 
-- Exact purpose and effects of `P.9.NU`.
 - Exact atomic-bomb delivery procedure.
-- Exact relationship between `P.8.NU`, `P.9.NU`, and Ballistic Missile Submarines.
+- Exact relationship between `P.8.NU` and Ballistic Missile Submarines. (`P.9.NU` was a placeholder and was removed from the Tech List on 2026-12-24; its dependencies moved to `P.8.NU`.)
 - Complete uranium-mining / uranium-production implementation.
 - Heavy Water acquisition and production.
 - Nuclear Reactor construction cost and construction rules.
@@ -115,7 +114,7 @@ The following points remain unresolved and must not be treated as final:
 The nuclear module must remain compatible with the wider project architecture:
 
 - `Facility` is the umbrella category; Nuclear Power Plant and Nuclear Reactor are facilities.
-- `RCENTER`, `Installation`, and `Base` are facility subcategories; the nuclear facilities should use the appropriate subcategory once finalized.
+- `RCENTRE`, `RINSTITUTE`, `Installation`, and `Base` are facility subcategories; the nuclear facilities should use the appropriate subcategory once finalized.
 - Facilities do not automatically generate Research Tokens unless explicitly assigned such a capability.
 - Resources remain separate from facilities and technologies.
 - Research eligibility is controlled by the technology tree and prerequisite structure.

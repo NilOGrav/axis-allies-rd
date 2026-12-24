@@ -41,6 +41,8 @@ class SettingsTest(Base):
         for key, pattern in {
             "dot_view.graph.ranksep": r"(?m)^ranksep\s*=.*$",
             "paths.tech_list": r"(?m)^tech_list\s*=.*$",
+            "paths.domains": r"(?m)^domains\s*=.*$",
+            "check.unknown_domain": r"(?m)^unknown_domain\s*=.*$",
             "postprocess.corner_radius": r"(?m)^corner_radius\s*=.*$",
             "check.duplicate_id": r"(?m)^duplicate_id\s*=.*$",
         }.items():
@@ -49,6 +51,29 @@ class SettingsTest(Base):
                 with self.assertRaises(SystemExit) as raised:
                     settings.load(path)
                 self.assertIn(key, str(raised.exception))
+
+    def test_every_drawn_node_style_needs_whole_rows(self):
+        text = config_text()
+        default = re.search(r"(?ms)^\[node_views\.DEFAULT\].*?^rows\s*=.*?$",
+                            text)
+        self.assertIsNotNone(default)
+        block = default.group(0)
+        for value, expected in (("", "node_views.DEFAULT.rows"),
+                                ("rows = 0", "node_views.DEFAULT.rows"),
+                                ("rows = 1.5", "node_views.DEFAULT.rows"),
+                                ("rows = true", "node_views.DEFAULT.rows")):
+            with self.subTest(value=value):
+                changed = text.replace(
+                    block, re.sub(r"(?m)^rows\s*=.*$", value, block))
+                with self.assertRaises(SystemExit) as raised:
+                    settings.load(load_variant(changed))
+                self.assertIn(expected, str(raised.exception))
+
+    def test_invisible_style_needs_no_rows(self):
+        settings.load(helpers.REAL_CONFIG)
+        self.assertNotIn("rows", settings.node_views["CLUSTER"])
+        self.assertEqual(settings.node_views["RCENTRE"]["rows"], 2)
+        self.assertEqual(settings.node_views["RINSTITUTE"]["rows"], 1)
 
     def test_missing_config_file(self):
         with self.assertRaises(SystemExit) as raised:

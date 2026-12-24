@@ -33,6 +33,9 @@ class CliTest(Base):
                       f'root = "{self.tmp.replace(os.sep, "/")}"', text, count=1)
         text = re.sub(r'(?m)^tech_list\s*=.*$',
                       f'tech_list = "{csv.replace(os.sep, "/")}"', text, count=1)
+        text = re.sub(r'(?m)^domains\s*=.*$',
+                      f'domains = "{helpers.DOMAINS.replace(os.sep, "/")}"',
+                      text, count=1)
         path = os.path.join(self.tmp, "tech_tree.toml")
         with open(path, "w", encoding="utf-8") as f:
             f.write(text)

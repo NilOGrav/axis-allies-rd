@@ -6,6 +6,28 @@ from helpers import Base
 from rdtree import layout, views
 
 
+class NodeRowsTest(Base):
+    """The height in rows comes from [node_views.<category>].rows."""
+
+    def test_rows_setting_decides_the_space_a_node_takes(self):
+        helpers.settings.node_views["RCENTRE"]["rows"] = 3
+        graph, lay = helpers.build()
+        pos = lay["nodes"]
+        self.assertEqual(pos["A.3.02"]["row"], pos["A.3.01"]["row"] + 3)
+        cells = [(p["column"], p["row"]) for p in pos.values()]
+        self.assertEqual(len(cells), len(set(cells)))
+
+    def test_category_without_a_style_uses_the_default_rows(self):
+        helpers.settings.node_views["DEFAULT"]["rows"] = 2
+        graph, _ = helpers.build()
+        self.assertEqual(layout.node_rows(graph, "A.1.01"), 2)
+
+    def test_rows_is_not_passed_to_graphviz(self):
+        graph, _ = helpers.build()
+        self.assertFalse(any("rows" in n["view"]
+                             for n in graph["nodes"].values()))
+
+
 class MiniLayoutTest(Base):
 
     def setUp(self):
@@ -30,6 +52,8 @@ class MiniLayoutTest(Base):
 
     def test_a_research_centre_takes_two_rows(self):
         self.assertEqual(self.row("A.3.02"), self.row("A.3.01") + 2)
+        self.assertEqual(layout.node_rows(self.graph, "A.3.01"), 2)
+        self.assertEqual(layout.node_rows(self.graph, "A.3.02"), 1)
 
     def test_early_clusters_of_a_domain_start_on_the_same_row(self):
         first_rows = {self.row(t) for t in

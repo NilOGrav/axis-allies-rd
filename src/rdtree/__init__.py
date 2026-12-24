@@ -60,7 +60,7 @@ is shown. Renderers turn the one canonical graph into views.
          |       always the full tree; one Markdown note per technology
          |       -> obsidian_dir
          |
-         +--- paths (txt_dir, dot_dir, svg_dir, obsidian_dir, tech_list) <--- config
+         +--- paths (txt_dir, dot_dir, svg_dir, obsidian_dir, tech_list, domains) <--- config
 
 Modules: settings (config), data (CSV and graph), check (data lint, run
 by --check on the raw CSV rows before any graph is built), views (styling

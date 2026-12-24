@@ -37,6 +37,14 @@ These are findings from the data checks, for the designer to judge. They may hav
 | The rule "a research centre gates tier 4" is a cluster gate for Air, Land, Naval and Intelligence, and direct dependencies on some technologies for Energy and Manufacturing. | 05 |
 | Ten technologies of tier 2 or higher have no prerequisite (`E.2.02`, `E.2.04`, `E.3.01`, `E.3.02`, `E.4.05`, `I.3.01`, `M.2.05`, `M.2.06`, `M.3.01`, `M.4.06`). Some may be intentional. | 02 |
 
+## Domains and research facilities (Issue #9)
+
+| ID | Question | Topic |
+|---|---|---|
+| RULE-360 | Is RT from a Research Institute (`RINSTITUTE`) bound to the facility's paths? If so, which field holds the bound paths (RULE-038 defines Path as analytical), and can bound RT carry over? | 01, 03 |
+| RULE-082 | What happens to research eligibility when an `RCENTRE` is captured, and to RT generation when an `RINSTITUTE` is captured? | 05 |
+| — | Per-node audit of every technology against the Domains sheet definitions (inclusion/exclusion criteria, tie-breaker for interdisciplinary technologies). | 03 |
+
 ## Other topics
 
 Open questions of the research system, resources, facilities, modules and TripleA have not been collected here yet.

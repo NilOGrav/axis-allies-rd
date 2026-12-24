@@ -95,8 +95,12 @@ def _blocking_group(tech_id, groups, present, done, modules):
     return "no blocking group found"
 
 
-def run_checks(rows):
-    """Run every enabled check on the CSV rows; returns Findings."""
+def run_checks(rows, domains=None):
+    """Run every enabled check on the CSV rows; returns Findings.
+
+    domains are the rows of the Domains sheet (data.load_domains).
+    When they are given, the Tech List is also checked against the
+    sheet; without them those checks are skipped."""
 
     findings = []
 
@@ -357,7 +361,68 @@ def run_checks(rows):
         add("domain_config", name,
             "in the data but not in [[domains]]")
 
+    if domains is not None:
+        _check_domain_sheet(rows, domains, add)
+
     return findings
+
+
+def _check_domain_sheet(rows, domains, add):
+    """The Domains sheet is the list of valid domains: every Tech List
+    row must use a Domain_code and Domain pair from it."""
+
+    # ── The sheet itself ─────────────────────────────────────────
+    name_of = {}    # code -> name
+    code_of = {}    # name -> code
+
+    for position, entry in enumerate(domains, start=1):
+        code = entry["Domain_code"]
+        name = entry["Domain"]
+        shown = code or name or f"(sheet row {position})"
+
+        for column in ("Domain_code", "Domain", "Description"):
+            if not entry[column]:
+                add("domain_sheet", shown, f"{column} is empty in the "
+                    f"Domains sheet")
+
+        if code and code in name_of:
+            add("domain_sheet", shown, "Domain_code appears more than "
+                "once in the Domains sheet")
+        elif code:
+            name_of[code] = name
+
+        if name and name in code_of:
+            add("domain_sheet", shown, "Domain appears more than once in "
+                "the Domains sheet")
+        elif name:
+            code_of[name] = code
+
+    # ── The Tech List against the sheet ──────────────────────────
+    used = set()
+
+    for row in rows:
+        tech_id = _field(row, "Tech_ID")
+        code = _field(row, "Domain_code")
+        name = _field(row, "Domain")
+
+        if not tech_id or not code or not name:
+            continue   # reported as missing_field
+
+        used.add(code)
+
+        if code not in name_of:
+            add("unknown_domain", tech_id,
+                f"Domain_code '{code}' is not in the Domains sheet")
+        elif name_of[code] != name:
+            add("unknown_domain", tech_id,
+                f"Domain is '{name}', but code '{code}' is "
+                f"'{name_of[code]}' in the Domains sheet")
+
+    for code, name in name_of.items():
+        if code not in used:
+            add("unused_domain", code,
+                f"domain '{name}' is in the Domains sheet but no "
+                f"technology uses it")
 
 
 def format_report(findings, source, row_count):

@@ -30,6 +30,36 @@ class GoldenDotTest(Base):
 
 
 @unittest.skipUnless(helpers.HAVE_GRAPHVIZ, "Graphviz (dot, neato) not installed")
+class TallNodeTest(Base):
+    """A node of X rows is X * height + (X - 1) * nodesep high and is
+    centred on the rows it occupies."""
+
+    def node(self, rows):
+        helpers.settings.node_views["RCENTRE"]["rows"] = rows
+        graph, lay = helpers.build()
+        model = render_grid.build_neato_model(graph, lay, [])
+        return model, lay
+
+    def test_height_and_position_follow_the_rows_setting(self):
+        h = settings.dot_view["node"]["height"]
+        sep = settings.dot_view["graph"]["nodesep"]
+        for rows in (2, 3):
+            with self.subTest(rows=rows):
+                model, lay = self.node(rows)
+                node = model["nodes"]["A.3.01"]
+                self.assertAlmostEqual(node["view"]["height"],
+                                       rows * h + (rows - 1) * sep)
+                spacing = render_grid.grid_geometry()["row_spacing"]
+                row = lay["nodes"]["A.3.01"]["row"]
+                y = float(node["pos"].split(",")[1])
+                self.assertAlmostEqual(y, -(row + (rows - 1) / 2) * spacing,
+                                       places=1)
+
+    def test_a_one_row_node_keeps_the_default_size(self):
+        model, _ = self.node(1)
+        self.assertNotIn("height", model["nodes"]["A.3.01"]["view"])
+
+
 class GridSvgTest(Base):
 
     def render(self, highlighted=None, dim="grey", filter_dim=None):

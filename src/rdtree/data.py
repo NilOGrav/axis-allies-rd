@@ -8,6 +8,7 @@ beyond the per-node view dictionaries that views.apply_view fills.
 from collections import defaultdict
 import csv
 import difflib
+import os
 
 from .util import warn
 
@@ -18,6 +19,9 @@ REQUIRED_COLUMNS = [
     "Module", "Category", "Path",
     "DepGroup1", "DepGroup2", "DepGroup3", "DepGroup4",
 ]
+
+# The Domains sheet: one row per domain.
+DOMAIN_COLUMNS = ["Domain_code", "Domain", "Description"]
 
 
 def create_graph():
@@ -66,6 +70,7 @@ def create_domain(domain_code):
 
     return {
         "domain_code": domain_code,
+        "description": None,   # from the Domains sheet, if attached
         "clusters": {}
     }
 
@@ -148,6 +153,51 @@ def load_data(input_file):
             rows.append(row)
 
     return rows
+
+
+def load_domains(domains_file):
+    """Rows of the Domains sheet (Domain_code, Domain, Description),
+    in file order, with surrounding spaces removed. Whether the sheet
+    agrees with the Tech List is for check.py to judge."""
+
+    if not os.path.isfile(domains_file):
+        raise SystemExit(f"Domains sheet not found: {domains_file}")
+
+    domains = []
+
+    with open(domains_file, newline='', encoding='utf-8-sig') as f:
+        reader = csv.DictReader(f, delimiter=CSV_DELIMITER)
+
+        fieldnames = reader.fieldnames or []
+        missing = [c for c in DOMAIN_COLUMNS if c not in fieldnames]
+
+        if missing:
+            raise SystemExit(
+                f"{domains_file}: missing column(s) {', '.join(missing)}."
+            )
+
+        for row in reader:
+            entry = {
+                column: (row.get(column) or "").strip()
+                for column in DOMAIN_COLUMNS
+            }
+            if any(entry.values()):
+                domains.append(entry)
+
+    return domains
+
+
+def attach_domain_descriptions(graph, domains):
+    """Copy each domain's description from the Domains sheet into the
+    canonical graph (graph["domains"][name]["description"]). A domain
+    that the sheet does not describe gets None; check.py reports it."""
+
+    descriptions = {d["Domain"]: d["Description"] for d in domains}
+
+    for name, domain_data in graph["domains"].items():
+        domain_data["description"] = descriptions.get(name) or None
+
+    return graph
 
 
 def routing_endpoint(endpoint_type, endpoint_id):
@@ -397,6 +447,19 @@ def check_domain_config(graph, configured_names):
                 f"domain '{name}' is in the data but not in the "
                 f"config; it is placed after the configured domains "
                 f"and uses the default colour."
+            )
+
+
+def check_domain_sheet(graph):
+    """Warn about domains in the data that the Domains sheet does not
+    describe. Not fatal: the full comparison (codes, names, unused
+    domains) is done by tech_tree.py --check."""
+
+    for name, domain_data in graph["domains"].items():
+        if domain_data.get("description") is None:
+            warn(
+                f"domain '{name}' is in the data but has no description "
+                f"in the Domains sheet; run --check for details."
             )
 
 

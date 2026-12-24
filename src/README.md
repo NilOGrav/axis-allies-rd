@@ -30,7 +30,7 @@ reads the Tech List named in `tech_tree.toml` and writes everything to
 python src/tech_tree.py --file other_list.csv
 python src/tech_tree.py --view domain --filter Energy --dim fade
 python src/tech_tree.py --view module --filter NUCLEAR --dim none
-python src/tech_tree.py --view chain  --filter P.9.NU
+python src/tech_tree.py --view chain  --filter P.8.NU
 python src/tech_tree.py --view path   --filter FIGHTER --dim grey
 python src/tech_tree.py --hide-domain Programs --nosimple
 python src/tech_tree.py --obsidian                      # also write the Obsidian vault
@@ -131,7 +131,7 @@ Every setting is required; a missing one is reported by name at start-up.
 
 | Section | What it controls |
 |---|---|
-| `[paths]` | `root` (relative to the config file), then `tech_list`, `txt_dir`, `svg_dir`, `dot_dir`, `obsidian_dir` (relative to `root`). |
+| `[paths]` | `root` (relative to the config file), then `tech_list`, `domains` (the Domains sheet), `txt_dir`, `svg_dir`, `dot_dir`, `obsidian_dir` (relative to `root`). |
 | `[obsidian]` | `entities_folder` and `index_folder`: plain folder names inside the vault, different from each other. |
 | `[layout]` | `row_offset` (free rows between clusters), `late_tiers_from` (tiers from here on are centred on their domain). |
 | `[[domains]]` | One entry per domain: `name` and `color`. **The order of the entries is the vertical order of the domain bands.** |
@@ -139,14 +139,28 @@ Every setting is required; a missing one is reported by name at start-up.
 | `[dim.grey]`, `[dim.fade]` | How non-highlighted nodes, edges and cluster boxes look in a filtered view. |
 | `[dot_view]` | Graphviz graph and node attributes. Width, height, `nodesep` and `ranksep` also set the grid spacing. |
 | `[edge_views.*]` | `AND` (solid), `OR` (dashed, coloured per group), `ANY` (edge leaving a whole cluster). |
-| `[node_views.*]` | Node style per `Category`; `DEFAULT` is used for any category without its own entry. |
+| `[node_views.*]` | Node style per `Category`; `DEFAULT` is used for any category without its own entry. Each drawn style has `rows`: the node's height in grid rows (whole number, 1 = normal). A node of X rows is `X * height + (X - 1) * nodesep` high, so it lines up with X stacked normal nodes. The other keys go to Graphviz as they are. |
 | `[cluster_view]` | Style, colour, margin of the cluster boxes. |
 | `[postprocess]` | Which tiers are drawn as full domain bands (`band_tiers_from` / `band_tiers_to`) and the box corner radius. |
 | `[check]` | The level of every data check: `"error"`, `"warning"` or `"off"`. |
 
-The CSV decides which domains exist. A domain in the CSV but not in the
-config is placed at the bottom with the default colour; a configured
-domain that is not in the CSV is ignored. Both give a warning.
+The data decides which domains exist: the Domains sheet lists the valid
+ones, the Tech List says which technologies belong to them. The config
+only gives order and colour. A domain in the CSV but not in the config is
+placed at the bottom with the default colour; a configured domain that is
+not in the CSV is ignored. Both give a warning.
+
+## The Domains sheet
+
+`paths.domains`, comma-separated like the Tech List, with the columns
+`Domain_code`, `Domain` and `Description`: one row per domain. It is the
+list of valid domains. `--check` reports a Tech List row whose
+`Domain_code` and `Domain` pair is not in the sheet (`unknown_domain`), a
+sheet domain that no technology uses (`unused_domain`), and an empty field
+or a duplicate code or name in the sheet (`domain_sheet`). A normal run
+only warns about a domain without a description. The descriptions are
+shown in the Obsidian `Domains` index note. `--file` replaces only the
+Tech List, not the Domains sheet.
 
 ## The Tech List CSV
 
@@ -174,9 +188,11 @@ cluster in a dependency:
   grid view draws one solid arrow into the cluster's box instead of one per
   member.
 
-**Categories** with their own style: `KEYSTONE`, `RCENTRE` (research
-centre; takes two grid rows), `RESOURCE`, `CLUSTER` (never drawn). Any
-other value uses `DEFAULT`.
+**Categories** with their own style: `KEYSTONE`, `RCENTRE` (Research
+Centre, the gatekeeper; two grid rows), `RINSTITUTE` (Research Institute,
+the RT generator; an oval with a double border, one row), `RESOURCE`,
+`CLUSTER` (never drawn). Any other value uses `DEFAULT`. The number of
+rows comes from `rows` in `[node_views.*]`.
 
 **Path** is a comma-separated list; a technology can be on several paths.
 
@@ -228,6 +244,9 @@ defaults below are a starting point.
 | `unknown_category` | warning | A `Category` with no entry in `[node_views]`; it would be drawn with `DEFAULT` (e.g. `RCENTER` for `RCENTRE`). |
 | `id_mismatch` | warning | A `Tech_ID` that disagrees with `Domain_code` or `Tier`, or one `Domain_code` used by several domains. |
 | `domain_config` | warning | Domains in the CSV and in `[[domains]]` that do not match. |
+| `domain_sheet` | error | An empty field, or the same `Domain_code` or `Domain` twice, in the Domains sheet. |
+| `unknown_domain` | error | A Tech List row whose `Domain_code` is not in the Domains sheet, or whose `Domain` differs from the sheet's name for that code. |
+| `unused_domain` | warning | A domain in the Domains sheet that no technology uses. |
 | `missing_name` / `missing_description` | warning | Empty `Name` / `Description`. |
 | `unused_cluster_row` | off | A cluster row that nothing depends on and that has no dependencies itself. These are placeholders for future tiers. |
 
@@ -307,7 +326,7 @@ settings.py                                 data.load_data()
      |       always the full tree; one Markdown note per technology
      |       -> paths.obsidian_dir
      |
-     +--- paths (txt_dir, dot_dir, svg_dir, obsidian_dir, tech_list) <--- config
+     +--- paths (txt_dir, dot_dir, svg_dir, obsidian_dir, tech_list, domains) <--- config
 ```
 
 The canonical graph never contains layout or Graphviz details; renderers
@@ -341,15 +360,16 @@ python -m unittest tests.test_check -v        # one module
 ```
 
 Only the standard library is needed (pytest runs them too). The tests use
-a small fixture tree (`tests/fixtures/mini.csv`) and a **frozen copy** of
+a small fixture tree (`tests/fixtures/mini.csv`, with its Domains sheet
+`tests/fixtures/domains.csv`) and a **frozen copy** of
 the config (`tests/fixtures/test.toml`), so tuning the real config does not
 break tests of the code. The real config is only tested for being valid.
 
 | Module | Covers |
 |---|---|
 | `test_settings` | Strict config: every missing or invalid setting is reported by name; path resolution. |
-| `test_data` | CSV loading and its hints; cluster endpoints and their members; the chain view. |
-| `test_layout` | Every technology placed once, bands, research centres, centred programme tiers. |
+| `test_data` | CSV and Domains sheet loading and its hints; cluster endpoints and their members; the chain view. |
+| `test_layout` | Every technology placed once, bands, research centres, node heights from `rows`, centred programme tiers. |
 | `test_check` | Every data check, including the cases that must *not* be reported. |
 | `test_render` | Golden DOT files (exact); cluster boxes, arrow anchors, dimming and canvas in the finished SVG. Needs Graphviz, skipped without. |
 | `test_obsidian` | The vault export: AND / OR / cluster representation, note content, file names and links (no dangling links), YAML (also parsed with PyYAML when installed, else skipped), index notes, idempotence and stale files, the real Tech List (link pairs equal the graph), settings and `--obsidian` on the command line. |

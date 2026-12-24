@@ -372,9 +372,12 @@ def index_note(title, body_lines):
     return "\n".join(lines + body_lines) + "\n"
 
 
-def grouped_sections(entities, filenames, key_function, order=None):
+def grouped_sections(entities, filenames, key_function, order=None,
+                     intros=None):
     """Markdown sections: one '## key' heading per group, each with
-    links to its members. key_function(row) returns a list of keys."""
+    links to its members. key_function(row) returns a list of keys.
+    intros optionally maps a key to a paragraph shown under its
+    heading, before the links."""
 
     groups = {}
 
@@ -389,6 +392,9 @@ def grouped_sections(entities, filenames, key_function, order=None):
         if key not in groups:
             continue
         lines += [f"## {key}", ""]
+        intro = (intros or {}).get(key)
+        if intro:
+            lines += [markdown_text(intro), ""]
         lines.extend(
             f"- [[{filenames[tech_id]}]]"
             for tech_id in sorted_ids(groups[key])
@@ -406,7 +412,10 @@ def render_all(entities, filenames):
     return index_note("All Technologies", lines)
 
 
-def render_domains(entities, filenames):
+def render_domains(entities, filenames, descriptions=None):
+    """The Domains index note. descriptions maps a domain name to its
+    definition from the Domains sheet, shown under its heading."""
+
     order = []
     for row in entities.values():
         domain = field(row, "Domain")
@@ -417,6 +426,7 @@ def render_domains(entities, filenames):
         entities, filenames,
         lambda row: [field(row, "Domain") or "(no domain)"],
         order=[d or "(no domain)" for d in order],
+        intros=descriptions,
     ))
 
 
@@ -558,7 +568,10 @@ def export_vault(rows, graph, vault_dir, source_name="Tech List"):
 
     index = {
         "All Technologies": render_all(entities, filenames),
-        "Domains": render_domains(entities, filenames),
+        "Domains": render_domains(entities, filenames, {
+            name: domain_data.get("description")
+            for name, domain_data in graph["domains"].items()
+        }),
         "Tiers": render_tiers(entities, filenames),
         "Modules": render_modules(entities, filenames),
         "Paths": render_paths(entities, filenames),

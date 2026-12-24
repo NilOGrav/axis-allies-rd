@@ -97,11 +97,13 @@ Current domains:
 - Air
 - Land
 - Naval
-- Intelligence
-- Energy And Physics
-- Logistics And Industry
 - Programs
-- Resource
+- Research
+- Manufacturing
+- Intelligence
+- Energy
+
+The domains, their codes and their definitions are maintained in the Domains sheet (`Domains.csv`). `Energy And Physics`, `Logistics And Industry` and `Resource` are **Historical** domain names. See `03-domain-design.md`.
 
 The domain model is not intended to reproduce historical research organizations.
 
@@ -163,7 +165,7 @@ Facilities and resources can participate in the research economy where explicitl
 
 ## Research Centres
 
-Research Centres (`RCENTER`) are a distinct facility category.
+Research Centres (`RCENTRE`, the gatekeepers) and Research Institutes (`RINSTITUTE`, the RT generators) are distinct facility categories.
 
 They may act as technological eligibility/prerequisite gates.
 

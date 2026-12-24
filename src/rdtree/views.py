@@ -27,6 +27,10 @@ def apply_view(graph):
             settings.node_views["DEFAULT"]
         ).copy()
 
+        # 'rows' is a layout setting (layout.node_rows), not a
+        # Graphviz attribute.
+        node["view"].pop("rows", None)
+
         # Domain colour coding: nodes use the same colours
         # as cluster backgrounds so domain membership is
         # visible without cluster boxes (neato renderer).
@@ -37,7 +41,7 @@ def apply_view(graph):
 
         # Make the border visible against the coloured fill.
         # Category shape already distinguishes node types;
-        # penwidth distinguishes KEYSTONE / RCENTRE.
+        # penwidth distinguishes KEYSTONE / RCENTRE / RINSTITUTE.
         node["view"]["color"] = "#555555"
 
     for domain, domain_data in graph["domains"].items():
