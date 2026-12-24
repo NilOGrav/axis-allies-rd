@@ -151,6 +151,8 @@ Requirements: Python 3.11 or newer (the configuration is read with `tomllib`) an
 | VIS-025 | Resources are not part of the Tech List. The former Resource domain no longer exists there; resources live in their own sheet. | Established |
 | VIS-026 | Clusters are determined by the data (domain and tier), not reconstructed from Tech_ID text. | Established architecture |
 | VIS-027 | A technology belongs to the domain named in its row. The prefix of its Tech_ID is not authoritative. | Established architecture |
+| VIS-028 | The Domains sheet (`paths.domains`; columns `Domain_code`, `Domain`, `Description`) is the list of valid domains (RULE-037). `--check` compares the Tech List with it (`domain_sheet`, `unknown_domain`, `unused_domain`). The descriptions go into the canonical graph (`graph["domains"][name]["description"]`) and the Obsidian `Domains` index note. `--file` replaces only the Tech List. | Established (Issue #9, 2026-12-24) |
+| VIS-029 | Domain order and colour stay in `tech_tree.toml`, keyed by domain name; the Domains sheet holds no presentation. | Current design |
 
 ### Dependency syntax
 
@@ -218,7 +220,8 @@ VIS-042 refines MOD-004 and MOD-005 of the Modules topic, which do not yet say w
 | VIS-062 | A domain band is as tall as the largest cluster of that domain across the early tiers, so every cluster in a domain occupies the same number of rows. Clusters are aligned at the top of their band. | Established |
 | VIS-063 | A domain that has no cluster in a tier still reserves its band in that column, so bands stay aligned across all columns. | Current design |
 | VIS-064 | One free row separates clusters. | Parameter (`row_offset`) |
-| VIS-065 | A research centre occupies two rows. | Established |
+| VIS-065 | The height of a node in grid rows is the whole-number setting `rows` of its category's `[node_views]` entry (required for every drawn style). A node of X rows is drawn `X * height + (X - 1) * nodesep` high and centred on its X rows, so it lines up with X stacked normal nodes. Current values: `RCENTRE` 2, every other style 1. | Established (2026-12-24; replaces the hardcoded two rows for a research centre) |
+| VIS-065a | `RINSTITUTE` (Research Institute) is drawn as an oval with a double border, the size of a normal node. | Established (2026-12-24) |
 | VIS-066 | From the late tier onward, a domain whose largest cluster exceeds its early band is centred on its own band. The alignment node (1-based) is n/2 for an even number of rows n and (n+1)/2 for an odd number. | Established |
 | VIS-067 | Other domains in the late tiers keep their natural band position. If the whole range is not free they shift down as one unit, never split, so that one free row remains between clusters. | Established |
 | VIS-068 | Late-tier clusters overflow into neighbouring bands instead of reserving space for the overflow. The author calls this a pragmatic solution. | Current design |
@@ -234,14 +237,14 @@ Tiers 0 and 7 to 9 differ in content from tiers 1 to 6 (base facilities and nati
 
 | Section | Controls |
 |---|---|
-| `[paths]` | `root` (relative to the configuration file), then the Tech List and the text, SVG, DOT and Obsidian folders (relative to `root`). |
+| `[paths]` | `root` (relative to the configuration file), then the Tech List, the Domains sheet and the text, SVG, DOT and Obsidian folders (relative to `root`). |
 | `[obsidian]` | The two folder names inside the vault. |
 | `[layout]` | Free rows between clusters; first late tier. |
 | `[[domains]]` | Domain name and colour. The order of the entries is the vertical order of the bands. |
 | `[colors]` | Default colour for unknown domains; how much darker a cluster box is than a node; the colours cycled through for OR groups. |
 | `[dim.grey]`, `[dim.fade]` | How non-highlighted content looks. |
 | `[dot_view]` | Graphviz graph and node attributes; also the grid spacing. |
-| `[edge_views.*]`, `[node_views.*]`, `[cluster_view]` | Styles of edges, nodes by category, cluster boxes. |
+| `[edge_views.*]`, `[node_views.*]`, `[cluster_view]` | Styles of edges, nodes by category (with `rows`, VIS-065), cluster boxes. |
 | `[postprocess]` | Which tiers are drawn as full domain bands; corner radius of boxes. |
 | `[check]` | The level of every data check. |
 
@@ -273,6 +276,9 @@ The code tests use a frozen copy of this file, so tuning the real configuration 
 | `unknown_category` | warning | A category with no entry in `[node_views]`. |
 | `id_mismatch` | warning | Tech_ID disagrees with Domain_code or Tier; one Domain_code used by several domains. |
 | `domain_config` | warning | Domains in the data and in the configuration do not match. |
+| `domain_sheet` | error | An empty field, or a duplicate code or name, in the Domains sheet. |
+| `unknown_domain` | error | A Tech List `Domain_code`/`Domain` pair that is not in the Domains sheet. |
+| `unused_domain` | warning | A Domains sheet domain that no technology uses. |
 | `missing_name`, `missing_description` | warning | Empty Name or Description. |
 | `unused_cluster_row` | off | A cluster row that nothing depends on and that has no dependencies itself. |
 

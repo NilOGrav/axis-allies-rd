@@ -43,6 +43,7 @@ CHECK_IDS = [
     "no_prerequisites", "unknown_category", "id_mismatch",
     "domain_config", "missing_name", "missing_description",
     "unused_cluster_row",
+    "domain_sheet", "unknown_domain", "unused_domain",
 ]
 CHECK_LEVELS = ("error", "warning", "off")
 
@@ -64,7 +65,8 @@ REQUIRED_KEYS = [
     "cluster_view.color", "cluster_view.margin",
     "postprocess.band_tiers_from", "postprocess.band_tiers_to",
     "postprocess.corner_radius",
-    "paths.root", "paths.tech_list", "paths.txt_dir", "paths.svg_dir",
+    "paths.root", "paths.tech_list", "paths.domains",
+    "paths.txt_dir", "paths.svg_dir",
     "paths.dot_dir", "paths.obsidian_dir",
     "obsidian.entities_folder", "obsidian.index_folder",
 ] + [f"check.{check}" for check in CHECK_IDS]
@@ -120,6 +122,24 @@ def _validate(cfg, source):
             f"{source}: [postprocess] band_tiers_from and "
             f"band_tiers_to must be integers with from <= to."
         )
+
+    # Every drawn node style says how many grid rows a node of that
+    # category occupies (1 = a normal node). A style with
+    # visible = false is never drawn and needs no rows.
+    for category, view in cfg["node_views"].items():
+        if not isinstance(view, dict) or view.get("visible") is False:
+            continue
+        rows = view.get("rows")
+        if rows is None:
+            raise SystemExit(
+                f"{source}: missing required setting(s): "
+                f"node_views.{category}.rows"
+            )
+        if isinstance(rows, bool) or not isinstance(rows, int) or rows < 1:
+            raise SystemExit(
+                f"{source}: node_views.{category}.rows is {rows!r}; it "
+                f"must be a whole number of 1 or more."
+            )
 
     for check in CHECK_IDS:
         level = cfg["check"][check]
@@ -192,7 +212,8 @@ def _resolve_paths(cfg, config_path):
 
     resolved = {"root": root}
 
-    for key in ("tech_list", "txt_dir", "svg_dir", "dot_dir", "obsidian_dir"):
+    for key in ("tech_list", "domains", "txt_dir", "svg_dir", "dot_dir",
+                "obsidian_dir"):
         resolved[key] = os.path.normpath(
             os.path.join(root, cfg["paths"][key])
         )

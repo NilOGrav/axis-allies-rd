@@ -455,6 +455,24 @@ class IndexNotesTest(VaultBase):
         self.assertLess(self.index("Domains").index("## Air"),
                         self.index("Domains").index("## Land"))
 
+    def test_domains_note_shows_the_sheet_descriptions(self):
+        path = write_csv(self.tmp, [entity("A.1.01"), entity("L.1.01")],
+                         name="desc.csv")
+        loaded = data.load_data(path)
+        graph = data.attach_domain_descriptions(
+            data.build_graph(loaded),
+            [{"Domain_code": "A", "Domain": "Air",
+              "Description": "Planes [[not a link]]."}])
+        with quiet():
+            ob.export_vault(loaded, graph, self.vault, "t.csv")
+        text = self.index("Domains")
+        air = text.index("## Air")
+        self.assertLess(air, text.index("Planes"))
+        self.assertLess(text.index("Planes"), text.index("[[A.1.01"))
+        self.assertIn("\\[\\[not a link\\]\\]", text)
+        land = text.split("## Land", 1)[1]
+        self.assertTrue(land.lstrip().startswith("- [["))
+
     def test_readme_exists_and_explains_and_or(self):
         text = read(os.path.join(self.vault, "README.md"))
         self.assertIn("ANDed", text)

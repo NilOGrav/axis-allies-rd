@@ -1,6 +1,6 @@
 # Topic: Domain Design
 
-Last updated: 2026-11-09  
+Last updated: 2026-12-24  
 Status: Active
 
 ## Purpose
@@ -9,22 +9,22 @@ Define and maintain the domain structure used by the Axis & Allies Global 1940 R
 
 Domains provide the primary technological classification of nodes and also structure the visual technology tree. They must distinguish technological identity from cross-domain relationships such as paths, resources, facilities, and prerequisites.
 
-The current domain structure is established in the technology-tree configuration. The conceptual boundaries and classification of every technology have not yet been fully audited.
+The domains, their codes and their definitions are maintained in the **Domains sheet** (`data/research/... - Domains.csv`, exported from the ODS). The sheet is authoritative (RULE-037). The classification of every technology against these definitions has not yet been fully audited (Issue #9).
 
 ## Current Domain Structure
 
-The current technology-tree configuration defines eight domains:
+The Domains sheet defines eight domains. Definitions in short; the full text is in the sheet. **Current.**
 
-| Code | Domain | Current conceptual scope |
+| Code | Domain | Definition (short) |
 |---|---|---|
-| A | Air | Aircraft, aviation, air warfare and related aviation systems |
-| L | Land | Ground warfare, tanks, armour, artillery and related land capabilities |
-| N | Naval | Surface ships, submarines, naval propulsion, naval weapons and naval warfare |
-| P | Programs | Large-scale or exceptional technological/development programmes |
-| R | Research | General research and research-related technological development |
-| M | Manufacturing | Industrial production, manufacturing, logistics, transportation and supporting industrial infrastructure |
-| I | Intelligence | Intelligence, reconnaissance, espionage, counter-intelligence and information capabilities |
-| E | Energy | Physics, energy technologies, nuclear technology and related physical-science capabilities |
+| A | Air | develop, improve or employ aircraft and other air systems, or the effectiveness of air warfare |
+| L | Land | develop, improve or employ land-based units, weapons and systems, or the effectiveness of ground warfare |
+| N | Naval | develop, improve or employ naval vessels, weapons and systems, or the effectiveness of naval warfare |
+| P | Programs | large-scale, coordinated development programmes, rather than a conventional individual advance; may depend on several domains |
+| R | Research | improve the ability to conduct, organise, coordinate or advance research |
+| M | Manufacturing | produce, process, assemble, maintain or distribute physical goods and equipment; accommodates improvements that benefit several military domains |
+| I | Intelligence | obtain, interpret, protect, disrupt or exploit information |
+| E | Energy | energy sources, energy conversion and storage, or applied physics (propulsion, electromagnetics such as radar, materials) |
 
 The exact domain code is part of the technology data model.
 
@@ -145,6 +145,8 @@ A nuclear submarine remains primarily Naval because its primary capability is a 
 
 The current domain name is **Energy**, replacing the older `Energy And Physics` terminology.
 
+**Established (2026-12-24, Issue #9):** the Energy definition includes **applied physics** (propulsion, electromagnetics such as radar, materials), restoring the "Physics" part of the old domain. Radar, rockets and metallurgy therefore stay in Energy; the domain is not split up. AAA upgrades are covered through radar fire control. Rockets and nukes, which fit no other domain, are covered by "propulsion".
+
 Energy covers physical-science and energy-related technological capabilities, particularly:
 
 - nuclear physics;
@@ -199,28 +201,20 @@ Programs must **not become a generic miscellaneous category**.
 
 If a node represents a normal technological capability that clearly belongs to another domain, it should normally use that domain instead.
 
-The current Occultism Germany P.3–P.6 programme remains associated with Programs rather than requiring a generic `Specials` domain.
+**Established (2026-12-24, Issue #9):** the whole Germany Occultism programme belongs to Programs, recognisable by `Module` = `OCCULTISM`. The former `R.4.GO` (Reichsarbeitsgemeinschaft, Vril to IPC/RT conversion) is now `P.5.G1` in Programs. Occultism is **not** moved to Energy, although Vril is described as energy: most Occultism effects (map control, battle outcome, turn reset) are not energy capabilities. This does not require a generic `Specials` domain.
 
 ## Research
 
-**Research** is now an explicit domain in the current technology-tree configuration.
+**Research** is an explicit domain: technologies and capabilities whose primary purpose is to improve the ability to conduct, organise, coordinate or advance research.
 
-This replaces the earlier assumption that general research infrastructure should necessarily remain outside the domain structure.
+**Established (2026-12-24, Issue #9):** there are two kinds of research facility, distinct in name and in category:
 
-The Research domain represents research-oriented technological development and the R&D infrastructure/technology represented by the corresponding tree nodes.
+- **Research Centre** (`RCENTRE`): the gatekeeper for further development in its domain (RULE-044, RULE-063). The six tier-3 centres stay in their subject domain (A.3.01, E.3.01, I.3.01, L.3.01, M.3.01, N.3.01); `R.0.01` Basic Research Facility, which gates tiers 1 and 2, is in Research.
+- **Research Institute** (`RINSTITUTE`): an RT generator that speeds up research as the war continues (RULE-055, RULE-358, RULE-359). It is no research gate. The institutes sit in Research (R.3.01, R.4.01–R.4.03, R.5.01–R.5.03, R.6.01); the Occultism converter `P.5.G1` is in Programs.
 
-The exact boundary between:
+A research facility's category is not a domain, and a facility's domain does not determine the domain of the technologies it gates or supports (RULE-361).
 
-- Research as a technological domain;
-- Research Centres as facilities/data-model categories;
-- general research infrastructure;
-- research-economy effects;
-
-must remain consistent with the relevant facility and research-system definitions.
-
-A Research Centre (`RCENTER`) is **not itself a domain**.
-
-A Research Centre may nevertheless be associated with a domain where the facility is domain-specific.
+**Open:** path-bound RT (RULE-360): whether an institute's RT may only be assigned to technologies on its paths.
 
 ## Resources
 
@@ -253,72 +247,9 @@ Category = RESOURCE
 
 is conceptually possible where the data model requires both classifications, without making Resource a domain.
 
-### Research Centres and Facilities
+### Research facilities
 
-Research Centres require a distinction between **facility category** and **domain**.
-
-### `RCENTER` Data-Model Category
-
-`RCENTER` is a data-model category for Research Centre nodes.
-
-It is not itself a technological domain.
-
-A node may therefore conceptually be:
-
-```text
-Category = RCENTER
-Domain   = Naval
-```
-
-for a Naval Research Centre.
-
-Likewise, a Research Centre may be associated with Research or another domain where appropriate.
-
-The facility's domain does not redefine the domain of every technology it supports.
-
-#### Domain-specific Research Centres
-
-A Research Centre can be associated with a specific technological domain.
-
-Examples may include:
-
-- Naval Research Centre → Naval;
-- Air Research Centre → Air;
-- other domain-specific Research Centres → their respective domains.
-
-These facilities can interact with technological eligibility and therefore have a meaningful relationship with the domain structure.
-
-### General Research Infrastructure
-
-Research-related facilities that are not themselves technological-domain nodes must remain distinguishable from the Research domain. The exact mechanical relationship between general research infrastructure, Research Centres and the Research Token economy remains a separate design question.
-
-#### General Research Facilities
-
-Some research infrastructure is inherently general rather than domain-specific.
-
-Current examples:
-
-- Basic Research Facility;
-- University.
-
-These currently represent only two general R&D nodes and do not justify creating a separate technological domain merely to contain them.
-
-Their potential role in a general Research Point (RP) economy remains an open design area.
-
-#### `RCENTRE` Data-Model Category
-
-`RCENTRE` is a data-model category for Research Centre nodes.
-
-It is not itself a technological domain.
-
-A node may therefore be:
-
-- category = `RCENTRE`;
-- domain = `Naval`;
-
-for a Naval Research Centre.
-
-This distinction must be preserved.
+See **Research** above for `RCENTRE` and `RINSTITUTE`. Neither is a domain (RULE-361).
 
 ## Current Classification Model
 
@@ -345,7 +276,7 @@ CROSS-CUTTING DATA-MODEL / GAME ELEMENTS
 
 The exact implementation representation of these concepts may differ from this conceptual structure.
 
-The important distinction is that `Resource`, `Facility`, `RCENTER`, `Path`, and `Module` are not automatically additional technological domains.
+The important distinction is that `Resource`, `Facility`, `RCENTRE`, `RINSTITUTE`, `Path`, and `Module` are not automatically additional technological domains.
 
 ## Current Decision: Do Not Add `Specials`
 
@@ -411,24 +342,21 @@ Do not:
 - use Programs as a generic miscellaneous category;
 - treat Resources as an ordinary technological domain;
 - treat `RESOURCE` as equivalent to the Resource domain from the old model;
-- treat `RCENTER` as a domain;
+- treat `RCENTRE` or `RINSTITUTE` as a domain;
 - assume that a Research Centre's domain determines the domain of technologies it supports;
 - redesign the domain taxonomy during routine technology-tree implementation;
 - use obsolete domain names in new data or documentation.
 
 ## Open Questions
 
-The following remain intentionally unresolved until the planned domain audit:
+Resolved on 2026-12-24 (Issue #9): a one-sentence definition for every domain (the Domains sheet); the Research-domain versus research-facility boundary (`RCENTRE` / `RINSTITUTE`); the placement of Occultism (Programs); keeping Energy whole through a wider definition.
 
-- Formal one-sentence definition for every current domain.
-- Exhaustive inclusion/exclusion criteria for every current domain.
-- Formal boundary between Research-domain technologies and Research Centre facilities.
-- Exact mechanical relationship between Research domain content and the research economy.
+Still open:
+
+- Exhaustive inclusion/exclusion criteria for every current domain (the per-node audit of Issue #9).
+- Path-bound RT for Research Institutes (RULE-360).
 - Formal tie-breaker for genuinely interdisciplinary technologies.
-- Whether every current domain should remain permanent.
-- Whether any current domain should be split.
-- Whether any domains should be merged.
-- Whether a new domain is justified by currently problematic nodes.
+- Whether any domain should be split or merged, or a new one is justified, after the audit.
 - Whether any technologies should support multiple domain classifications.
 
 ## Important Terminology Rule
@@ -464,6 +392,8 @@ The current Graphviz architecture uses domain+tier combinations as visual cluste
 
 The domain is stored in the authoritative technology-node record and is therefore part of the model rather than being generated solely during presentation.
 
+**Implemented (2026-12-24):** the tooling reads the Domains sheet (`paths.domains`). `--check` reports a Tech List `Domain_code`/`Domain` pair that is not in the sheet (`unknown_domain`, error), a sheet domain without technologies (`unused_domain`, warning) and a malformed sheet (`domain_sheet`, error). The descriptions appear in the Obsidian `Domains` index note. `tech_tree.toml` keeps only the presentation: order and colour per domain name.
+
 The current configured domain order is:
 
 ```text
@@ -477,8 +407,6 @@ Intelligence
 Energy
 ```
 
-The CSV determines which domains actually exist; the presentation configuration defines their visual order and presentation properties.
-
 ## Next Action
 
 During the balancing/classification phase, perform the Domain Definition & Boundary audit against the complete technology dataset.
@@ -491,6 +419,11 @@ The audit should first determine whether each problematic node represents:
 - an incorrect classification;
 - a cross-domain relationship that should instead be expressed through paths, prerequisites, resources or facilities;
 - or a category distinction such as Resource, Facility or Research Centre.
+
+## Recent Changes
+
+- 2026-12-24 (Issue #9): definitions taken from the Domains sheet; Energy definition widened to applied physics; `RCENTRE` / `RINSTITUTE` split; Occultism wholly in Programs (`R.4.GO` → `P.5.G1`); tooling reads the Domains sheet.
+- Earlier: domain names changed to Energy, Manufacturing and Research; Resource removed as a domain.
 
 ## Source / Authority
 

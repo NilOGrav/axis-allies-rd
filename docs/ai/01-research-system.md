@@ -92,6 +92,21 @@ The intended design is approximately **one major RT-generating element per tier*
 
 The **University** is an example of this type of research-capacity element. Its exact tier, prerequisites, implementation and RT yield remain subject to the detailed design work.
 
+### Research Institutes (Established 2026-12-24, Issue #9)
+
+The RT generators are **Research Institutes**, category `RINSTITUTE` (RULE-358). They sit in the **Research** domain and are distinct from **Research Centres** (`RCENTRE`), which are the gatekeepers for further development in their domain:
+
+| | Research Centre (`RCENTRE`) | Research Institute (`RINSTITUTE`) |
+|---|---|---|
+| Function | Gate: purchasing it unlocks applicable Tier 4+ technologies (RULE-063) | Grants RT per turn as defined per facility (RULE-055, RULE-359) |
+| Establishment bonus | Yes, individually defined (RULE-064) | Only when explicitly defined (RULE-359) |
+| Research gate | Yes (RULE-022, RULE-045) | No |
+| Domain | Usually its subject domain (tier 3); `R.0.01` is in Research | Research; the Occultism converter `P.5.G1` is in Programs |
+
+**Current** data (Tech List): eight institutes each state 1 RT per turn; `R.0.01` (Basic Research Facility, `RCENTRE`) gives a one-time RT.
+
+**Open:** path-bound RT (RULE-360). The Tech List lists paths for most institutes, but whether their RT may only be spent on those paths is not decided, and RULE-038 still defines Path as an analytical route.
+
 RT generators should primarily depend on technologies already present in the main technology tree rather than creating an independent chain such as Research Administration → Scientific Management → University → Advanced University.
 
 ## National Objectives
@@ -121,7 +136,7 @@ Exact National Objectives and RT amounts remain to be designed.
 ## Known constraints
 
 - The technology tree and research economy are separate layers and must not be conflated.
-- Research Centres are a distinct facility/data-model category and are not automatically RT generators.
+- Research Centres (`RCENTRE`) gate technologies; RT generation belongs to Research Institutes (`RINSTITUTE`). The two categories must not be conflated.
 - A facility that generates RT may also serve another function, but those functions should remain conceptually distinct.
 - RT generation is an economy mechanic; it does not itself make otherwise-ineligible technologies eligible.
 - Start-of-turn eligibility prevents newly acquired technologies from creating same-turn research chains.
@@ -132,7 +147,9 @@ Exact National Objectives and RT amounts remain to be designed.
 ## Open questions
 
 - Is **5 IPC → 1 RT** the final balanced conversion?
-- What are the exact RT generators and their yields?
+- What are the exact RT generators and their yields? (Current data: 1 RT per turn for each `RINSTITUTE`.)
+- Is RT from a Research Institute bound to its paths (RULE-360)? If so, which field holds the bound paths, and can bound RT carry over?
+- What happens when a Research Institute is captured (RULE-082)?
 - Which tier contains the University?
 - What exact prerequisites should each RT generator use?
 - Which prerequisite groups should be mutually exclusive?

@@ -12,7 +12,14 @@ import sys
 
 from rdtree import settings
 from rdtree.check import exit_status, format_report, run_checks
-from rdtree.data import build_graph, check_domain_config, load_data
+from rdtree.data import (
+    attach_domain_descriptions,
+    build_graph,
+    check_domain_config,
+    check_domain_sheet,
+    load_data,
+    load_domains,
+)
 from rdtree.export_obsidian import export_vault
 from rdtree.layout import resolve_layout
 from rdtree.output import output_files, resolve_targets
@@ -89,7 +96,7 @@ def parse_args(argv=None):
         metavar="VALUE",
         help=(
             "Value for --view: module name (NUCLEAR), domain name "
-            "(Air), or node ID for chain view (P.9.NU)."
+            "(Air), or node ID for chain view (P.8.NU)."
         ),
     )
     parser.add_argument(
@@ -178,9 +185,10 @@ def main(argv=None):
     print(f"Input:  {csv_path}")
 
     rows = load_data(csv_path)
+    domains = load_domains(settings.paths["domains"])
 
     if args.check:
-        findings = run_checks(rows)
+        findings = run_checks(rows, domains)
         print()
         print(format_report(findings, csv_path, len(rows)))
         return exit_status(findings, strict=args.strict)
@@ -188,8 +196,10 @@ def main(argv=None):
     files = output_files(args)
 
     graph = build_graph(rows)
+    attach_domain_descriptions(graph, domains)
 
     check_domain_config(graph, settings.domain_order)
+    check_domain_sheet(graph)
 
     # ── Obsidian vault (full tree; no view or layout involved) ───
     # Runs on the canonical graph before any view is applied.

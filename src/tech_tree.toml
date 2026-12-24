@@ -15,6 +15,7 @@
 [paths]
 root      = ".."
 tech_list = "data/research/Axis & Allies Research & Development - tech tree - Tech List.csv"
+domains   = "data/research/Axis & Allies Research & Development - tech tree - Domains.csv"
 txt_dir   = "output/txt"
 svg_dir   = "output/svg"
 dot_dir   = "output/dot"
@@ -131,11 +132,18 @@ weight = 5
 style  = "dashed"
 
 # ── Node styles by Category ─────────────────────────────────────────
+# 'rows' (required, whole number >= 1) is the height of a node of this
+# category in grid rows. A node of X rows is drawn
+#     X * node height + (X - 1) * nodesep
+# high (see [dot_view]), so it lines up with X normal nodes stacked
+# in the grid renderer. A style with visible = false needs no rows.
+# All other keys are passed to Graphviz as they are.
 [node_views.KEYSTONE]
 shape    = "doubleoctagon"
 style    = "rounded,filled"
 color    = "#fffdf2"
 penwidth = 2
+rows     = 1
 
 [node_views.RCENTRE]
 shape       = "box"
@@ -143,12 +151,22 @@ style       = "rounded,filled"
 peripheries = 2
 color       = "#fffdf2"
 penwidth    = 2
+rows        = 2
+
+[node_views.RINSTITUTE]
+shape       = "ellipse"
+style       = "filled"
+peripheries = 2
+color       = "#fffdf2"
+penwidth    = 2
+rows        = 1
 
 [node_views.RESOURCE]
 shape    = "box"
 style    = "rounded,filled,dotted,bold"
 color    = "#fffdf2"
 penwidth = 1
+rows     = 1
 
 [node_views.CLUSTER]
 visible = false
@@ -158,6 +176,7 @@ shape    = "box"
 style    = "rounded,filled"
 color    = "#fffdf2"
 penwidth = 2
+rows     = 1
 
 # ── Cluster boxes (simple renderer) ─────────────────────────────────
 [cluster_view]
@@ -201,6 +220,9 @@ no_prerequisites           = "warning"
 unknown_category           = "warning"
 id_mismatch                = "warning"
 domain_config              = "warning"
+domain_sheet               = "error"     # Domains sheet: empty field, duplicate code or name
+unknown_domain             = "error"     # Tech List domain not in the Domains sheet
+unused_domain              = "warning"   # Domains sheet domain without technologies
 missing_name               = "warning"
 missing_description        = "warning"
 unused_cluster_row         = "off"

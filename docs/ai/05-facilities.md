@@ -38,7 +38,8 @@ The project uses **Facility** as the umbrella concept.
 
 Within that umbrella, physical categories include:
 
-- RCENTER — Research Centre
+- RCENTRE — Research Centre (gatekeeper)
+- RINSTITUTE — Research Institute (RT generator)
 - Installation
 - Base
 
@@ -46,7 +47,7 @@ Within that umbrella, physical categories include:
 
 ## Research Centres
 
-Research Centres (`RCENTER`) are a specialised Research Centre facility category.
+Research Centres (`RCENTRE`) are a specialised facility category: gatekeepers for further development in their domain (RULE-044, RULE-063). Research Institutes (`RINSTITUTE`) are the RT-generating research facilities (RULE-358, RULE-359); they are no research gate. **Established** (Issue #9, 2026-12-24).
 
 They are distinct from ordinary installations and bases.
 
@@ -249,7 +250,7 @@ Not every facility necessarily uses every field.
 - Exact captured facility/technology dependency rules.
 - Exact repair procedure where it differs from standard A&A repair.
 - Exact definition of minor units eligible for Research Centre establishment bonuses.
-- Complete facility taxonomy beyond the established RCENTER/Installation/Base structure.
+- Complete facility taxonomy beyond the established RCENTRE/RINSTITUTE/Installation/Base structure.
 - Exact facility-specific functions and costs for all remaining facilities.
 - Final treatment of combined-function Seaplane Bases.
 - Complete interaction between facility damage and specific facility capabilities.
@@ -261,7 +262,7 @@ A future AI working on facilities should:
 1. Keep facilities physically separate from technologies.
 2. Do not represent a physical facility as a technology merely to create a dependency.
 3. Do not assume that every Research Facility generates RT.
-4. Treat RCENTER as a distinct facility category.
+4. Treat RCENTRE and RINSTITUTE as distinct facility categories; only RCENTRE gates technologies.
 5. Keep facility unlock, construction, placement, ownership, operation, damage, and repair as separate concepts.
 6. Do not assume captured facilities transfer technologies.
 7. Do not assume captured Research Centres automatically satisfy eligibility until the open rule is explicitly resolved.

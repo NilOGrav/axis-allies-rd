@@ -309,5 +309,89 @@ class FixtureAndRealDataTest(CheckBase):
         self.assertEqual([f for f in check.run_checks(rows) if f.check in basics], [])
 
 
+def sheet(*entries):
+    """Domains sheet rows from (code, name[, description]) tuples."""
+    return [
+        {"Domain_code": e[0], "Domain": e[1],
+         "Description": e[2] if len(e) > 2 else f"Definition of {e[1]}."}
+        for e in entries
+    ]
+
+
+class DomainSheetTest(CheckBase):
+
+    def sheet_findings(self, rows, domains):
+        names = ("domain_sheet", "unknown_domain", "unused_domain")
+        return [(f.check, f.tech_id, f.severity)
+                for f in check.run_checks(rows, domains) if f.check in names]
+
+    def test_matching_sheet_gives_no_findings(self):
+        rows = [row("A.1.01", 1), row("L.1.01", 1, domain="Land")]
+        self.assertEqual(
+            self.sheet_findings(rows, sheet(("A", "Air"), ("L", "Land"))), [])
+
+    def test_code_missing_from_the_sheet_is_an_error(self):
+        rows = [row("A.1.01", 1), row("N.1.01", 1, domain="Naval")]
+        self.assertEqual(self.sheet_findings(rows, sheet(("A", "Air"))),
+                         [("unknown_domain", "N.1.01", "error")])
+
+    def test_name_that_differs_from_the_sheet_is_an_error(self):
+        rows = [row("P.5.G1", 5, domain="Research", code="P")]
+        found = [f for f in check.run_checks(rows, sheet(("P", "Programs")))
+                 if f.check == "unknown_domain"]
+        self.assertEqual(len(found), 1)
+        self.assertIn("'Programs'", found[0].message)
+
+    def test_unused_sheet_domain_is_a_warning(self):
+        rows = [row("A.1.01", 1)]
+        self.assertEqual(
+            self.sheet_findings(rows, sheet(("A", "Air"), ("E", "Energy"))),
+            [("unused_domain", "E", "warning")])
+
+    def test_cluster_rows_count_as_use(self):
+        rows = [dict(cluster("X.A.01", 1), Domain_code="A")]
+        self.assertEqual(self.sheet_findings(rows, sheet(("A", "Air"))), [])
+
+    def test_broken_sheet_rows(self):
+        domains = sheet(("A", "Air"), ("A", "Aviation"), ("L", "Air"),
+                        ("N", "Naval", ""))
+        rows = [row("A.1.01", 1), row("L.1.01", 1, domain="Air"),
+                row("N.1.01", 1, domain="Naval")]
+        found = [(c, t) for c, t, _ in self.sheet_findings(rows, domains)]
+        self.assertEqual(found.count(("domain_sheet", "A")), 1)  # code twice
+        self.assertIn(("domain_sheet", "L"), found)               # name twice
+        self.assertIn(("domain_sheet", "N"), found)               # no description
+
+    def test_without_a_sheet_the_sheet_checks_are_skipped(self):
+        rows = [row("N.1.01", 1, domain="Naval")]
+        self.assertEqual(
+            [f for f in check.run_checks(rows)
+             if f.check in ("domain_sheet", "unknown_domain", "unused_domain")],
+            [])
+
+    def test_levels_come_from_the_config(self):
+        rows = [row("N.1.01", 1, domain="Naval")]
+        with levels(unknown_domain="off"):
+            self.assertEqual(self.sheet_findings(rows, sheet(("A", "Air"))),
+                             [("unused_domain", "A", "warning")])
+
+    def test_fixture_sheet_matches_the_fixture_tech_list(self):
+        found = check.run_checks(data.load_data(helpers.MINI),
+                                 data.load_domains(helpers.DOMAINS))
+        self.assertEqual(
+            [f for f in found
+             if f.check in ("domain_sheet", "unknown_domain", "unused_domain")],
+            [])
+
+    @unittest.skipUnless(os.path.exists(helpers.REAL_DOMAINS),
+                         "real Domains sheet not present")
+    def test_real_sheet_is_well_formed(self):
+        domains = data.load_domains(helpers.REAL_DOMAINS)
+        self.assertGreater(len(domains), 0)
+        self.assertEqual(
+            [f for f in check.run_checks([], domains)
+             if f.check == "domain_sheet"], [])
+
+
 if __name__ == "__main__":
     unittest.main()

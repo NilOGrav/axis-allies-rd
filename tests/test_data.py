@@ -20,6 +20,43 @@ def mini_text():
         return f.read()
 
 
+class DomainSheetLoaderTest(Base):
+
+    def test_reads_the_fixture_in_file_order(self):
+        domains = data.load_domains(helpers.DOMAINS)
+        self.assertEqual([d["Domain"] for d in domains],
+                         ["Air", "Land", "Programs", "Research"])
+        self.assertEqual(domains[0]["Domain_code"], "A")
+        self.assertTrue(domains[0]["Description"])
+
+    def test_spaces_bom_and_blank_rows(self):
+        path = write('Domain_code,Domain,Description\n'
+                     ' A , Air , Planes. \n,,\n', bom=True)
+        self.assertEqual(data.load_domains(path), [
+            {"Domain_code": "A", "Domain": "Air", "Description": "Planes."}])
+
+    def test_missing_column_is_named(self):
+        with self.assertRaises(SystemExit) as raised:
+            data.load_domains(write("Domain_code,Domain\nA,Air\n"))
+        self.assertIn("Description", str(raised.exception))
+
+    def test_missing_file(self):
+        with self.assertRaises(SystemExit) as raised:
+            data.load_domains("/no/such/Domains.csv")
+        self.assertIn("not found", str(raised.exception))
+
+    def test_descriptions_are_attached_to_the_graph(self):
+        graph = data.build_graph(data.load_data(helpers.MINI))
+        self.assertIsNone(graph["domains"]["Air"]["description"])
+        data.attach_domain_descriptions(
+            graph, data.load_domains(helpers.DOMAINS)[:3])
+        self.assertEqual(graph["domains"]["Air"]["description"],
+                         "Test definition of Air.")
+        self.assertIsNone(graph["domains"]["Research"]["description"])
+        with quiet_stderr() as _:
+            data.check_domain_sheet(graph)
+
+
 class LoaderTest(Base):
 
     def test_reads_the_fixture(self):
