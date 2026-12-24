@@ -72,7 +72,7 @@ Before making a substantive project change:
 
 No work is fixed; continue from the owner's latest request. Pending items, in no priority order:
 
-- Issue #9: the per-node domain audit; decide RULE-360 (path-bound RT).
+- Issue #9: the per-node domain audit; the placement of each Research Institute on a committed path (RULE-360). Their RT is unrestricted (decided 2026-12-24).
 - VIS-122 and VIS-123 (Obsidian export choices) are still open.
 - Fill `99-open-questions.md` with the open design questions of the other topics; it currently only lists the tooling questions.
 - Exploration items in `20-visualisation-code.md`: blueprint-style technology cards, an interactive website, a TripleA module, a JSON export of the canonical graph (VIS-090 to VIS-094). None of them is a requirement yet.

@@ -214,7 +214,7 @@ If a node represents a normal technological capability that clearly belongs to a
 
 A research facility's category is not a domain, and a facility's domain does not determine the domain of the technologies it gates or supports (RULE-361).
 
-**Open:** path-bound RT (RULE-360): whether an institute's RT may only be assigned to technologies on its paths.
+**Current design (RULE-360):** Research Institutes are placed through their dependencies at the end of demanding, committed paths; their RT may be spent on any eligible technology. See `01-research-system.md`.
 
 ## Resources
 
@@ -354,7 +354,7 @@ Resolved on 2026-12-24 (Issue #9): a one-sentence definition for every domain (t
 Still open:
 
 - Exhaustive inclusion/exclusion criteria for every current domain (the per-node audit of Issue #9).
-- Path-bound RT for Research Institutes (RULE-360).
+- Which paths count as committed, and the placement of each Research Institute (RULE-360).
 - Formal tie-breaker for genuinely interdisciplinary technologies.
 - Whether any domain should be split or merged, or a new one is justified, after the audit.
 - Whether any technologies should support multiple domain classifications.
