@@ -41,7 +41,7 @@ These are findings from the data checks, for the designer to judge. They may hav
 
 | ID | Question | Topic |
 |---|---|---|
-| RULE-360 | Is RT from a Research Institute (`RINSTITUTE`) bound to the facility's paths? If so, which field holds the bound paths (RULE-038 defines Path as analytical), and can bound RT carry over? | 01, 03 |
+| RULE-360 | Research Institutes reward committed paths (Current design; their RT is unrestricted). Which paths count as committed, and where does each institute sit? | 01, 03 |
 | RULE-082 | What happens to research eligibility when an `RCENTRE` is captured, and to RT generation when an `RINSTITUTE` is captured? | 05 |
 | — | Per-node audit of every technology against the Domains sheet definitions (inclusion/exclusion criteria, tie-breaker for interdisciplinary technologies). | 03 |
 

@@ -105,7 +105,7 @@ The RT generators are **Research Institutes**, category `RINSTITUTE` (RULE-358).
 
 **Current** data (Tech List): eight institutes each state 1 RT per turn; `R.0.01` (Basic Research Facility, `RCENTRE`) gives a one-time RT.
 
-**Open:** path-bound RT (RULE-360). The Tech List lists paths for most institutes, but whether their RT may only be spent on those paths is not decided, and RULE-038 still defines Path as an analytical route.
+**Current design (RULE-360, 2026-12-24):** Research Institutes reward committed paths. Each institute is placed, through its dependencies, at the end of a more demanding and committed path, so investing in that path is rewarded with research capacity. Their RT is **not** restricted: it may be assigned to any eligible technology. The `Path` column of an institute stays analytical (RULE-038). **Open:** which paths count as committed, and the placement per institute.
 
 RT generators should primarily depend on technologies already present in the main technology tree rather than creating an independent chain such as Research Administration → Scientific Management → University → Advanced University.
 
@@ -148,7 +148,7 @@ Exact National Objectives and RT amounts remain to be designed.
 
 - Is **5 IPC → 1 RT** the final balanced conversion?
 - What are the exact RT generators and their yields? (Current data: 1 RT per turn for each `RINSTITUTE`.)
-- Is RT from a Research Institute bound to its paths (RULE-360)? If so, which field holds the bound paths, and can bound RT carry over?
+- Which paths count as committed, and where does each Research Institute sit (RULE-360)?
 - What happens when a Research Institute is captured (RULE-082)?
 - Which tier contains the University?
 - What exact prerequisites should each RT generator use?
