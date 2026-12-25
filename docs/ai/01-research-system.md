@@ -105,7 +105,24 @@ The RT generators are **Research Institutes**, category `RINSTITUTE` (RULE-358).
 
 **Current** data (Tech List): eight institutes each state 1 RT per turn; `R.0.01` (Basic Research Facility, `RCENTRE`) gives a one-time RT.
 
-**Current design (RULE-360, 2026-12-24):** Research Institutes reward committed paths. Each institute is placed, through its dependencies, at the end of a more demanding and committed path, so investing in that path is rewarded with research capacity. Their RT is **not** restricted: it may be assigned to any eligible technology. The `Path` column of an institute stays analytical (RULE-038). **Open:** which paths count as committed, and the placement per institute.
+**Current design (RULE-360, 2026-12-24):** Research Institutes reward committed paths. Each institute is placed, through its dependencies, at the end of a more demanding and committed path, so investing in that path is rewarded with research capacity. Their RT is **not** restricted: it may be assigned to any eligible technology. The `Path` column of an institute stays analytical (RULE-038).
+
+**Established (2026-12-25, Issue #9; the Tech List and Rules sheet still have to be updated in the ODS):** a path counts as committed when the institute requires at least **two tier 4 technologies** in its field. The exceptions are the University (the early, general institute), the Pythagoras Institute (two Research Centres) and the National Institute of Atomic Conflict (one tier 4 technology plus the Manufacturing Research Centre).
+
+| Institute | Accepted prerequisites |
+|---|---|
+| University (`R.3.01`) | `X.E.02` AND `X.M.02` |
+| Pythagoras Institute (`R.4.01`) | `I.3.01` AND `E.3.01` |
+| T.I.M. (`R.4.02`, becomes `R.5.04`) | `M.4.03` AND (`M.4.01` OR `M.4.02`) |
+| National Institute of Atomic Conflict (`R.4.03`, becomes `R.5.05`) | `E.4.01` AND `M.3.01` |
+| Maritime Research Institute (`R.5.01`) | `N.4.01` AND `N.4.02` |
+| Airborne Science Program (`R.5.02`) | any two of `A.4.01`, `A.4.02`, `A.4.04` |
+| Institute for the Study of Land Warfare (`R.5.03`) | any two of `L.4.01`, `L.4.02`, `L.4.03` |
+| Centre for Energy System Intelligence (`R.6.01`) | unchanged: `X.I.05` AND `X.E.05` |
+
+"Any two of three" is written as three DepGroups: (a OR b) AND (a OR c) AND (b OR c).
+
+Each Research Institute is a **one-off**: a power can own at most one of each. The Vril exchange of `P.5.G1` becomes one-way: once per turn, 1 Vril to 3 IPC or 1 RT.
 
 RT generators should primarily depend on technologies already present in the main technology tree rather than creating an independent chain such as Research Administration → Scientific Management → University → Advanced University.
 
@@ -148,7 +165,6 @@ Exact National Objectives and RT amounts remain to be designed.
 
 - Is **5 IPC → 1 RT** the final balanced conversion?
 - What are the exact RT generators and their yields? (Current data: 1 RT per turn for each `RINSTITUTE`.)
-- Which paths count as committed, and where does each Research Institute sit (RULE-360)?
 - What happens when a Research Institute is captured (RULE-082)?
 - Which tier contains the University?
 - What exact prerequisites should each RT generator use?

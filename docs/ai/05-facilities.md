@@ -47,7 +47,7 @@ Within that umbrella, physical categories include:
 
 ## Research Centres
 
-Research Centres (`RCENTRE`) are a specialised facility category: gatekeepers for further development in their domain (RULE-044, RULE-063). Research Institutes (`RINSTITUTE`) are the RT-generating research facilities (RULE-358, RULE-359); they are no research gate. **Established** (Issue #9, 2026-12-24).
+Research Centres (`RCENTRE`) are a specialised facility category: gatekeepers for further development in their domain (RULE-044, RULE-063). Research Institutes (`RINSTITUTE`) are the RT-generating research facilities (RULE-358, RULE-359); they are no research gate. **Established** (Issue #9, 2026-12-24). Each Research Institute is a one-off: a power can own at most one of each. **Established** (2026-12-25; to be added to the Objects sheet).
 
 They are distinct from ordinary installations and bases.
 
