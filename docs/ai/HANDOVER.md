@@ -1,6 +1,6 @@
 # AI Handover
 
-Last updated: 2026-12-24
+Last updated: 2026-12-25
 
 ## Purpose
 
@@ -45,11 +45,19 @@ Recorded in `03-domain-design.md`, `01-research-system.md`, `05-facilities.md`; 
 - Node height in rows is configurable per category (`[node_views.*].rows`), replacing the hardcoded RCENTRE height; `RINSTITUTE` is drawn as a double-bordered oval.
 - Output is byte-identical to before apart from the RINSTITUTE nodes. 171 tests.
 
+### Decisions recorded 2026-12-25 (owner), waiting for the ODS update
+
+Recorded in `01-research-system.md`, `03-domain-design.md`, `05-facilities.md`.
+
+- Three oil technologies move from Manufacturing to Energy.
+- Research Institutes require two tier 4 technologies in their field (exceptions: University, Pythagoras, Atomic Conflict), and are one-offs.
+- The Vril exchange (`P.5.G1`) becomes one-way: once per turn, 1 Vril to 3 IPC or 1 RT.
+- Still open: the empty Research Centre gates and the possible `A.1.04` / `A.4.05` swap (`99-open-questions.md`).
+
 ### Known data issues (for the owner to fix in the ODS)
 
-- `P.5.G1` has `Domain` = `Research` with code `P`: `--check` reports `unknown_domain`, and the real-data layout test fails on it until it is `Programs`.
-- The Energy description in the Domains sheet repeats "energy sources, energy sources".
-- `RULE-082` kept its old description; only its title mentions Institutes.
+- The decisions of 2026-12-25 above are not in the CSVs yet.
+- `DP-041`, `DP-059` and `DP-060` predate the `RCENTRE` / `RINSTITUTE` split.
 
 ---
 
@@ -72,7 +80,7 @@ Before making a substantive project change:
 
 No work is fixed; continue from the owner's latest request. Pending items, in no priority order:
 
-- Issue #9: the per-node domain audit; the placement of each Research Institute on a committed path (RULE-360). Their RT is unrestricted (decided 2026-12-24).
+- Issue #9: once the owner has updated the ODS and exported the CSVs, run `--check` and compare the data with the decisions of 2026-12-25.
 - VIS-122 and VIS-123 (Obsidian export choices) are still open.
 - Fill `99-open-questions.md` with the open design questions of the other topics; it currently only lists the tooling questions.
 - Exploration items in `20-visualisation-code.md`: blueprint-style technology cards, an interactive website, a TripleA module, a JSON export of the canonical graph (VIS-090 to VIS-094). None of them is a requirement yet.

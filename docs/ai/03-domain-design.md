@@ -9,7 +9,7 @@ Define and maintain the domain structure used by the Axis & Allies Global 1940 R
 
 Domains provide the primary technological classification of nodes and also structure the visual technology tree. They must distinguish technological identity from cross-domain relationships such as paths, resources, facilities, and prerequisites.
 
-The domains, their codes and their definitions are maintained in the **Domains sheet** (`data/research/... - Domains.csv`, exported from the ODS). The sheet is authoritative (RULE-037). The classification of every technology against these definitions has not yet been fully audited (Issue #9).
+The domains, their codes and their definitions are maintained in the **Domains sheet** (`data/research/... - Domains.csv`, exported from the ODS). The sheet is authoritative (RULE-037). Every technology was audited against these definitions on 2026-12-25 (Issue #9); see **Planned Domain Audit**.
 
 ## Current Domain Structure
 
@@ -164,6 +164,8 @@ The distinction remains:
 - nuclear propulsion represented as part of a naval platform → primarily Naval;
 - uranium/heavy water → Resource/category rather than Energy domain merely because they are used by nuclear technology.
 
+**Established (2026-12-25, Issue #9; the ODS still has to be updated):** finding, extracting, protecting and storing oil is Energy; supplying fuel to units is Manufacturing. Three technologies therefore move to Energy: Oil Platform (`M.2.07` → `E.2.06`), Protected Oil Infrastructure (`M.2.06` → `E.4.06`) and Strategic Fuel Reserves (`M.4.06` → `E.4.07`).
+
 ## Manufacturing
 
 The current domain name is **Manufacturing**, replacing the older `Logistics And Industry` terminology.
@@ -312,6 +314,8 @@ The intended solution is **not** to automatically create a new domain for every 
 
 ## Planned Domain Audit
 
+**Result (2026-12-25, Issue #9):** all 189 technologies were checked. Only the three oil technologies move (see **Energy**); the others keep their domain. The table below was not filled in.
+
 A formal **Domain Definition & Boundary** review should eventually establish, for each current domain:
 
 | Domain | Core definition | Includes | Excludes | Borderline cases |
@@ -353,9 +357,8 @@ Resolved on 2026-12-24 (Issue #9): a one-sentence definition for every domain (t
 
 Still open:
 
-- Exhaustive inclusion/exclusion criteria for every current domain (the per-node audit of Issue #9).
-- Which paths count as committed, and the placement of each Research Institute (RULE-360).
-- Formal tie-breaker for genuinely interdisciplinary technologies.
+- Exhaustive inclusion/exclusion criteria for every current domain.
+- Formal tie-breaker for genuinely interdisciplinary technologies. **Proposed** (2026-12-25), in order: units of one environment → Air, Land or Naval; a facility → the domain of what it yields; several environments through production or supply → Manufacturing; information or influence → Intelligence; the end of a long route or a national programme → Programs. The applied physics in Energy is the exception to the first step.
 - Whether any domain should be split or merged, or a new one is justified, after the audit.
 - Whether any technologies should support multiple domain classifications.
 
@@ -409,7 +412,7 @@ Energy
 
 ## Next Action
 
-During the balancing/classification phase, perform the Domain Definition & Boundary audit against the complete technology dataset.
+The owner applies the accepted moves in the ODS. For a later audit:
 
 Before changing domain membership, verify the actual current technology data.
 
@@ -422,6 +425,7 @@ The audit should first determine whether each problematic node represents:
 
 ## Recent Changes
 
+- 2026-12-25 (Issue #9): per-node audit done; three oil technologies move from Manufacturing to Energy.
 - 2026-12-24 (Issue #9): definitions taken from the Domains sheet; Energy definition widened to applied physics; `RCENTRE` / `RINSTITUTE` split; Occultism wholly in Programs (`R.4.GO` → `P.5.G1`); tooling reads the Domains sheet.
 - Earlier: domain names changed to Energy, Manufacturing and Research; Resource removed as a domain.
 

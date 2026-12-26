@@ -41,9 +41,11 @@ These are findings from the data checks, for the designer to judge. They may hav
 
 | ID | Question | Topic |
 |---|---|---|
-| RULE-360 | Research Institutes reward committed paths (Current design; their RT is unrestricted). Which paths count as committed, and where does each institute sit? | 01, 03 |
+| — | Should the Energy, Intelligence and Manufacturing Research Centres need a tier 2 technology, and should the Energy and Manufacturing centres gate tier 4 in the data (`X.E.04`, `X.M.04` are empty; RULE-063)? The owner is checking. | 02, 05 |
+| — | Are the IDs of `A.1.04` (Kill Zone) and `A.4.05` (basic scramble) swapped? The owner is checking. | 02 |
+| — | What do the Research Institutes other than the University cost, and how many hit points do they have? They are missing from the Objects sheet. | 05 |
 | RULE-082 | What happens to research eligibility when an `RCENTRE` is captured, and to RT generation when an `RINSTITUTE` is captured? | 05 |
-| — | Per-node audit of every technology against the Domains sheet definitions (inclusion/exclusion criteria, tie-breaker for interdisciplinary technologies). | 03 |
+| — | A tie-breaker for interdisciplinary technologies (proposed in 03, not decided). | 03 |
 
 ## Other topics
 
