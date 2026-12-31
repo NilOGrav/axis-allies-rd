@@ -38,7 +38,7 @@
 "FAC-BARRACKS","Barracks","Facility","Base","CORE","Produce regular infantry (not specialized units) at the cost of 3 IPC.",3,,,,5,
 "FAC-BASIC-RC","Basic Research Facility","Facility","Rcentre","CORE","Unlocks tier 1 & 2 tech","2 RT",,,,15,
 "FAC-BUNKER","Bunker","Facility","Base","CORE","Absorbs 1 hit every round in battle as long as at least one infantry unit present. Can be destroyed by 5 damage from (tactical) bombing.",5,,,,5,
-"FAC-ENERGY-RC","Energy & Physics Institute","Facility","Rcentre","CORE","Enables Research for Rockets and Atomic Bomb, unlocks tier 4+","2 RT",,,,10,
+"FAC-ENERGY-RC","Energy & Physics Centre","Facility","Rcentre","CORE","Enables Research for Rockets and Atomic Bomb, unlocks tier 4+","2 RT",,,,10,
 "FAC-HEAVY-WATER-PLANT","Heavy Water Plant","Facility","Installation","NUCLEAR","Produces Heavy Water",8,,,,5,
 "FAC-HOSPITAL","Hospital","Facility","Base","CORE","By a 1 by D6 infantry casualty return to nearest field hospital and respawn here (but cannot participate in movement phase). If two Field hospitals are at the same distance: owner chooses.",5,,,,3,
 "FAC-MANUFACTURING-RC","Industrial & Logistics Bureau","Facility","Rcentre","CORE","Enables Research for Economics and Infrastructure, unlocks tier 4+","2 RT",,,,10,
