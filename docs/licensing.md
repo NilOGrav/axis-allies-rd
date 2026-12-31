@@ -59,6 +59,10 @@ ownership of Axis & Allies intellectual property. Axis & Allies names,
 trademarks, official artwork, rulebooks, maps, scans, and other third-party
 material remain subject to their respective rights and licenses.
 
+Some rule descriptions follow the wording of the original rulebooks closely.
+That wording is third-party material too. See [`NOTICE`](../NOTICE) for the
+list of source games.
+
 Third-party libraries and dependencies likewise remain subject to their own
 licenses.
 
