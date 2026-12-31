@@ -1,6 +1,6 @@
 # Topic: Facilities and Installations
 
-Last updated: 2026-11-09  
+Last updated: 2026-12-31  
 Status: Active
 
 ## Purpose
@@ -47,7 +47,7 @@ Within that umbrella, physical categories include:
 
 ## Research Centres
 
-Research Centres (`RCENTRE`) are a specialised facility category: gatekeepers for further development in their domain (RULE-044, RULE-063). Research Institutes (`RINSTITUTE`) are the RT-generating research facilities (RULE-358, RULE-359); they are no research gate. **Established** (Issue #9, 2026-12-24). Each Research Institute is a one-off: a power can own at most one of each. **Established** (2026-12-25; to be added to the Objects sheet).
+Research Centres (`RCENTRE`) are a specialised facility category: gatekeepers for further development in their domain (RULE-044, RULE-063). Research Institutes (`RINSTITUTE`) are the RT-generating research facilities (RULE-358, RULE-359); they are no research gate. **Established** (Issue #9, 2026-12-24).
 
 They are distinct from ordinary installations and bases.
 
@@ -66,7 +66,19 @@ A Research Centre can act as a technology prerequisite/eligibility gate.
 
 Other facilities do not normally act as technology prerequisites unless explicitly specified.
 
-The exact interaction between captured Research Centres and technology eligibility remains open and requires explicit rule text.
+### Unique Research Facilities
+
+**Current design** (2026-12-30; RULE-362 to RULE-368, RULE-082). Research Centres, Research Institutes and the Ahnenerbe Institute (`P.3.GO`) are unique research facilities:
+
+- **They stay facilities.** They are physical pieces that can be bombed and captured, and only a Research Centre can act as a research gate (DP-055).
+- **Once only.** A power may build each of them only once.
+- **Cost.** 1 RT to research the technology and 2 RT to build the facility, instead of IPC. It may be placed in the mobilization phase in which the technology was acquired, or later.
+- **Location.** Only in the power's own capital, while the power controls it. They do not count towards the maximum number of facilities in a territory.
+- **Capital exceptions (RULE-367).** The United Kingdom uses London in Global 1940; the United States uses Western United States in standalone Pacific 1940.
+- **Capture (RULE-082).** A captured one cannot be rebuilt, only recaptured. While an enemy controls it, it does nothing for either side. The captor can use the other facilities in the territory under the normal capture rules.
+- **Stealing (RULE-364).** An effect that steals a technology (`I.6.02`) never transfers the facility; the thief must build its own.
+
+**Halifax deviation (RULE-310, RULE-311):** Sydney is the capital of the Commonwealth and its IPCs go to the captor, as in the stock rules. In the original Halifax rules the Commonwealth has no capital. Watch in playtests: losing Sydney now also stops its income and purchases in Canada and South Africa.
 
 ## Bases
 
@@ -142,7 +154,6 @@ When territory ownership changes:
 
 The following remain open:
 
-- whether/how a captured Research Centre satisfies the captor's technology eligibility requirements;
 - how captured facilities interact with technology dependencies;
 - any facility-specific capture restrictions.
 
@@ -246,7 +257,7 @@ Not every facility necessarily uses every field.
 
 ## Current Open Questions
 
-- Exact captured Research Centre eligibility rules.
+- How much damage makes a unique research facility inoperative (only Bases have an established threshold).
 - Exact captured facility/technology dependency rules.
 - Exact repair procedure where it differs from standard A&A repair.
 - Exact definition of minor units eligible for Research Centre establishment bonuses.
@@ -265,7 +276,7 @@ A future AI working on facilities should:
 4. Treat RCENTRE and RINSTITUTE as distinct facility categories; only RCENTRE gates technologies.
 5. Keep facility unlock, construction, placement, ownership, operation, damage, and repair as separate concepts.
 6. Do not assume captured facilities transfer technologies.
-7. Do not assume captured Research Centres automatically satisfy eligibility until the open rule is explicitly resolved.
+7. Captured Research Centres and Institutes do nothing for the captor (RULE-082).
 8. Preserve the established 3+ damage inoperative threshold for Bases.
 9. Use the facility's explicit function rather than deriving function from its name.
 10. Mark unresolved facility rules explicitly instead of filling them from general Axis & Allies assumptions.

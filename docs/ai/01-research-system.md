@@ -98,7 +98,7 @@ The RT generators are **Research Institutes**, category `RINSTITUTE` (RULE-358).
 
 | | Research Centre (`RCENTRE`) | Research Institute (`RINSTITUTE`) |
 |---|---|---|
-| Function | Gate: purchasing it unlocks applicable Tier 4+ technologies (RULE-063) | Grants RT per turn as defined per facility (RULE-055, RULE-359) |
+| Function | Gate: placing it unlocks applicable Tier 4+ technologies (RULE-063) | Grants RT per turn as defined per facility (RULE-055, RULE-359) |
 | Establishment bonus | Yes, individually defined (RULE-064) | Only when explicitly defined (RULE-359) |
 | Research gate | Yes (RULE-022, RULE-045) | No |
 | Domain | Usually its subject domain (tier 3); `R.0.01` is in Research | Research; the Occultism converter `P.5.G1` is in Programs |
@@ -107,14 +107,14 @@ The RT generators are **Research Institutes**, category `RINSTITUTE` (RULE-358).
 
 **Current design (RULE-360, 2026-12-24):** Research Institutes reward committed paths. Each institute is placed, through its dependencies, at the end of a more demanding and committed path, so investing in that path is rewarded with research capacity. Their RT is **not** restricted: it may be assigned to any eligible technology. The `Path` column of an institute stays analytical (RULE-038).
 
-**Established (2026-12-25, Issue #9; the Tech List and Rules sheet still have to be updated in the ODS):** a path counts as committed when the institute requires at least **two tier 4 technologies** in its field. The exceptions are the University (the early, general institute), the Pythagoras Institute (two Research Centres) and the National Institute of Atomic Conflict (one tier 4 technology plus the Manufacturing Research Centre).
+**Established (2026-12-25, Issue #9; in the data since 2026-12-31):** a path counts as committed when the institute requires at least **two tier 4 technologies** in its field. The exceptions are the University (the early, general institute), the Pythagoras Institute (two Research Centres) and the National Institute of Atomic Conflict (one tier 4 technology plus the Manufacturing Research Centre).
 
-| Institute | Accepted prerequisites |
+| Institute | Prerequisites |
 |---|---|
 | University (`R.3.01`) | `X.E.02` AND `X.M.02` |
 | Pythagoras Institute (`R.4.01`) | `I.3.01` AND `E.3.01` |
-| T.I.M. (`R.4.02`, becomes `R.5.04`) | `M.4.03` AND (`M.4.01` OR `M.4.02`) |
-| National Institute of Atomic Conflict (`R.4.03`, becomes `R.5.05`) | `E.4.01` AND `M.3.01` |
+| T.I.M. (`R.5.04`, formerly `R.4.02`) | `M.4.03` AND (`M.4.01` OR `M.4.02`) |
+| National Institute of Atomic Conflict (`R.5.05`, formerly `R.4.03`) | `E.4.01` AND `M.3.01` |
 | Maritime Research Institute (`R.5.01`) | `N.4.01` AND `N.4.02` |
 | Airborne Science Program (`R.5.02`) | any two of `A.4.01`, `A.4.02`, `A.4.04` |
 | Institute for the Study of Land Warfare (`R.5.03`) | any two of `L.4.01`, `L.4.02`, `L.4.03` |
@@ -122,7 +122,17 @@ The RT generators are **Research Institutes**, category `RINSTITUTE` (RULE-358).
 
 "Any two of three" is written as three DepGroups: (a OR b) AND (a OR c) AND (b OR c).
 
-Each Research Institute is a **one-off**: a power can own at most one of each. The Vril exchange of `P.5.G1` becomes one-way: once per turn, 1 Vril to 3 IPC or 1 RT.
+The Vril exchange of `P.5.G1` is one-way: 1 Vril to 3 IPC or 1 RT.
+
+### Unique research facilities (Current design, 2026-12-30)
+
+`RCENTRE`, `RINSTITUTE` and the Ahnenerbe Institute (`P.3.GO`) are unique research facilities; the full rules are RULE-362 to RULE-368 and RULE-082. For the research economy:
+
+- **1 RT + 2 RT:** the technology costs 1 RT to research under the normal rules, so the uniform research cost (DP-021, RULE-002) is unchanged. Building the facility costs another 2 RT, paid on placement, in the same mobilization phase or a later one.
+- **No Basic Research Facility, no research:** a power that does not control its own can only research that facility (RULE-366).
+- **Captured capital:** the power hands its unspent RT to the captor together with its IPCs (RULE-368).
+
+Location, capture and stealing are described in `05-facilities.md`.
 
 RT generators should primarily depend on technologies already present in the main technology tree rather than creating an independent chain such as Research Administration → Scientific Management → University → Advanced University.
 
@@ -165,7 +175,6 @@ Exact National Objectives and RT amounts remain to be designed.
 
 - Is **5 IPC → 1 RT** the final balanced conversion?
 - What are the exact RT generators and their yields? (Current data: 1 RT per turn for each `RINSTITUTE`.)
-- What happens when a Research Institute is captured (RULE-082)?
 - Which tier contains the University?
 - What exact prerequisites should each RT generator use?
 - Which prerequisite groups should be mutually exclusive?

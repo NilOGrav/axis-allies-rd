@@ -248,7 +248,6 @@ The following remain unresolved or require consolidation:
 - exact eligibility-check ordering;
 - complete capability taxonomy;
 - complete mapping of technology effects to capabilities;
-- precise captured Research Centre behaviour;
 - exact facility/technology interaction after capture;
 - precise resource rules for all resource types;
 - exact nuclear delivery dependency placement;
