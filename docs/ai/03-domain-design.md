@@ -164,7 +164,7 @@ The distinction remains:
 - nuclear propulsion represented as part of a naval platform → primarily Naval;
 - uranium/heavy water → Resource/category rather than Energy domain merely because they are used by nuclear technology.
 
-**Established (2026-12-25, Issue #9; the ODS still has to be updated):** finding, extracting, protecting and storing oil is Energy; supplying fuel to units is Manufacturing. Three technologies therefore move to Energy: Oil Platform (`M.2.07` → `E.2.06`), Protected Oil Infrastructure (`M.2.06` → `E.4.06`) and Strategic Fuel Reserves (`M.4.06` → `E.4.07`).
+**Established (2026-12-25, Issue #9; in the data since 2026-12-31):** finding, extracting, protecting and storing oil is Energy; supplying fuel to units is Manufacturing. Three technologies therefore moved to Energy: Oil Platform (`M.2.07` → `E.2.06`), Protected Oil Infrastructure (`M.2.06` → `E.4.06`) and Strategic Fuel Reserves (`M.4.06` → `E.4.07`).
 
 ## Manufacturing
 
@@ -212,7 +212,7 @@ If a node represents a normal technological capability that clearly belongs to a
 **Established (2026-12-24, Issue #9):** there are two kinds of research facility, distinct in name and in category:
 
 - **Research Centre** (`RCENTRE`): the gatekeeper for further development in its domain (RULE-044, RULE-063). The six tier-3 centres stay in their subject domain (A.3.01, E.3.01, I.3.01, L.3.01, M.3.01, N.3.01); `R.0.01` Basic Research Facility, which gates tiers 1 and 2, is in Research.
-- **Research Institute** (`RINSTITUTE`): an RT generator that speeds up research as the war continues (RULE-055, RULE-358, RULE-359). It is no research gate. The institutes sit in Research (R.3.01, R.4.01–R.4.03, R.5.01–R.5.03, R.6.01); the Occultism converter `P.5.G1` is in Programs.
+- **Research Institute** (`RINSTITUTE`): an RT generator that speeds up research as the war continues (RULE-055, RULE-358, RULE-359). It is no research gate. The institutes sit in Research (R.3.01, R.4.01, R.5.01–R.5.05, R.6.01); the Occultism converter `P.5.G1` is in Programs.
 
 A research facility's category is not a domain, and a facility's domain does not determine the domain of the technologies it gates or supports (RULE-361).
 
@@ -412,7 +412,7 @@ Energy
 
 ## Next Action
 
-The owner applies the accepted moves in the ODS. For a later audit:
+The moves of 2026-12-25 are in the data. For a later audit:
 
 Before changing domain membership, verify the actual current technology data.
 
