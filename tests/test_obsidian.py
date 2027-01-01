@@ -31,7 +31,7 @@ except ImportError:  # optional
 
 COLUMNS = [
     "Tech_ID", "Domain_code", "Tier", "Domain", "Name", "Description",
-    "Type", "Module", "Category", "Path", "Unit_ID", "Flavour_text",
+    "Type", "Module", "Category", "Path", "Flavour_text",
     "DepGroup1", "DepGroup2", "DepGroup3", "DepGroup4", "Remarks",
 ]
 LINK = re.compile(r"\[\[([^\]]+)\]\]")
@@ -258,7 +258,7 @@ class EntityContentTest(VaultBase):
 
     def test_frontmatter_fields_and_lists(self):
         self.export([entity(
-            "A.1.01", Path="FIGHTER, TBOMBER", Unit_ID="Fighters, Tactical Bombers",
+            "A.1.01", Path="FIGHTER, TBOMBER",
             Category="KEYSTONE", Module="NUCLEAR", Type="Facility")])
         front, _ = split_note(self.note("A.1.01"))
         for expected in (
@@ -266,7 +266,6 @@ class EntityContentTest(VaultBase):
             'domain: "Air"', 'name: "Name A.1.01"', 'type: "Facility"',
             'module: "NUCLEAR"', 'category: "KEYSTONE"',
             '  - "FIGHTER"', '  - "TBOMBER"',
-            '  - "Fighters"', '  - "Tactical Bombers"',
             "dependencies: []",
             "  - domain/air", "  - tier/1", "  - module/nuclear",
             "  - type/facility",
@@ -277,7 +276,6 @@ class EntityContentTest(VaultBase):
         self.export([entity("A.1.01", Module="", Category="")])
         front, _ = split_note(self.note("A.1.01"))
         self.assertIn("path: []", front)
-        self.assertIn("unit_id: []", front)
         self.assertNotIn("module/", front)
 
     def test_empty_sections_are_omitted(self):
@@ -393,14 +391,13 @@ class YamlTest(VaultBase):
         self.export([entity("A.1.01"), entity("A.1.02"),
                      entity("A.2.01", ["A.1.01|A.1.02", "A.1.01"],
                             Name=self.NASTY, Module="NUCLEAR",
-                            Path="A, B", Unit_ID="U1")])
+                            Path="A, B")])
         front, _ = split_note(self.note("A.2.01"))
         parsed = yaml.safe_load(front)
         self.assertEqual(parsed["name"], self.NASTY)
         self.assertEqual(parsed["tech_id"], "A.2.01")
         self.assertEqual(parsed["tier"], 2)
         self.assertEqual(parsed["path"], ["A", "B"])
-        self.assertEqual(parsed["unit_id"], ["U1"])
         self.assertEqual(
             [(g["mode"], g["alternatives"]) for g in parsed["dependencies"]],
             [("any one", ["A.1.01", "A.1.02"]), ("required", ["A.1.01"])])
@@ -409,7 +406,7 @@ class YamlTest(VaultBase):
     def test_every_note_parses_even_with_hostile_values(self):
         hostile = ['- dash', "'", "{a: b}", "null", "yes", "0123", "a: b",
                    "[x]", "!tag", "&anchor", "*alias", "%dir", "@at", "`bt"]
-        rows = [entity(f"A.1.{n:02d}", Name=v, Path=v, Unit_ID=v)
+        rows = [entity(f"A.1.{n:02d}", Name=v, Path=v)
                 for n, v in enumerate(hostile, start=1)]
         self.export(rows)
         for text in self.notes().values():

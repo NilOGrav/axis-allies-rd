@@ -125,15 +125,9 @@ These effects should be represented through the general damage/repair/cost syste
 
 Uranium is a strategic resource required by the nuclear system.
 
-Known Uranium mine locations:
+Uranium is mined from 6 fixed deposits (Resources and Resource territories sheets): Western United States, Slovakia and Hungary, Belgian Congo, Yukon, Kansu and Korea.
 
-- Western United States
-- Slovakia
-- Belgian Congo
-- Yukon
-- Xinjiang
-
-The omission of Xinjiang from an earlier technology-list entry was identified as a data correction.
+A Uranium Mine can only be built on such a deposit. Its cost is paid to start exploiting the deposit (owner, 2026-12-31). Korea was changed from a starting Heavy Water Plant to a uranium deposit on 2027-01-01.
 
 The Nuclear Reactor can acquire Uranium-production capability through P.7.NU.
 

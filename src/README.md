@@ -97,7 +97,7 @@ second run with unchanged data rewrites no file.
 
 **A note** has YAML frontmatter (`tech_id`, `aliases`, `tags`,
 `domain_code`, `tier`, `domain`, `name`, `type`, `module`, `category`,
-`path` and `unit_id` as lists, `dependencies`) and the sections
+`path` as a list, `dependencies`) and the sections
 Description, Flavour text, Dependencies and Remarks; empty sections are
 left out. File names are `<Tech_ID> <name>.md` (a colon becomes " -",
 characters that are not allowed in file names or that have a meaning in
