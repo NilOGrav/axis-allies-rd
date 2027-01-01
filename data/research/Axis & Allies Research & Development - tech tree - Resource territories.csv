@@ -9,7 +9,7 @@
 "RTE-008","IRAQ","Iraq","RES-OIL",2,,"FAC-OIL-DERRICK","OIL","Middle East control"
 "RTE-009","JAVA","Java","RES-OIL",2,"Active (starts with Oil Derrick)","FAC-OIL-DERRICK","OIL","Japan priority"
 "RTE-010","KAZACHSTAN","Kazakhstan","RES-OIL",2,,"FAC-OIL-DERRICK","OIL","Oil territory for Russia’s logistical challenge"
-"RTE-011","KOREA","Korea","RES-HEAVY-WATER",1,"Active (starts with Heavy Water Plant)","FAC-HEAVY-WATER-PLANT","NUCLEAR","Alternatively change to Fukuoka"
+"RTE-011","KOREA","Korea","RES-URANIUM",1,,"FAC-URANIUM-MINE","NUCLEAR","Kikune mine"
 "RTE-012","NORWAY","Norway","RES-HEAVY-WATER",1,"Active (starts with Heavy Water Plant)","FAC-HEAVY-WATER-PLANT","NUCLEAR","Telemark"
 "RTE-013","NOVOSIBRISK","Novosibirsk","RES-OIL",1,,"FAC-OIL-DERRICK","OIL","Alternatively can be changed to Siberia while playtesting"
 "RTE-014","PERSIA","Persia","RES-OIL",2,,"FAC-OIL-DERRICK","OIL","UK vs. Axis battleground"
