@@ -1,6 +1,6 @@
 # AI Handover
 
-Last updated: 2026-12-31
+Last updated: 2027-01-01
 
 ## Purpose
 
@@ -55,11 +55,17 @@ Recorded in `01-research-system.md`, `03-domain-design.md`, `05-facilities.md`.
 - Halifax deviation: Sydney is the Commonwealth's capital (RULE-310, RULE-311).
 - All Research Centre gates are filled, and the swapped IDs `A.1.04` and `A.4.05` are corrected.
 
+### Objects sheet (owner decisions 2026-12-31 and 2027-01-01, in the CSVs since ODS v9.6)
+
+- The Objects sheet is complete: base game descriptions added, conflicts with the Tech List resolved.
+- Facility damage rule: RULE-062 and RULE-075 (see `05-facilities.md`).
+- The Tech List no longer has a `Unit_ID` column. The Technology Effects sheet will link technologies to objects by object ID; the old column is in git (ODS v9.4).
+- Rule wording stays as close as possible to the original games; `NOTICE` names the source games.
+
 ### Known data issues (for the owner to fix in the ODS)
 
-- Objects: `FAC-ENERGY-RC` is still "Energy & Physics Institute"; the Tech List has "Energy & Physics Centre".
-- `P.3.GO`: typo "Intstitute" in the description.
-- `DP-041` still calls universities a future module; `DP-022` and `DP-023` describe RT as used for research attempts only (see RULE-001).
+- `L.2.04`: "very unit" should be "every unit".
+- `DP-022` and `DP-023` describe RT as used for research attempts only (see RULE-001).
 
 ---
 
@@ -83,7 +89,7 @@ Before making a substantive project change:
 No work is fixed; continue from the owner's latest request. Pending items, in no priority order:
 
 - Issue #9: the domain audit and the institute placement are done; the issue can be closed when the owner agrees.
-- Next steps named by the owner (2026-12-25): complete the Objects sheet, then capabilities with variables, then a technology effects list; publish the tree for feedback.
+- Next steps named by the owner: capabilities with variables (an intensive review), then the technology effects list; publish the tree for feedback.
 - VIS-122 and VIS-123 (Obsidian export choices) are still open.
 - Fill `99-open-questions.md` with the open design questions of the other topics; it currently only lists the tooling questions.
 - Exploration items in `20-visualisation-code.md`: blueprint-style technology cards, an interactive website, a TripleA module, a JSON export of the canonical graph (VIS-090 to VIS-094). None of them is a requirement yet.

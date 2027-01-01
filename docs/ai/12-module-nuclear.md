@@ -39,13 +39,9 @@ The intended effect wording is:
 
 Uranium is a strategic resource.
 
-Known uranium locations:
+Uranium is mined from 6 fixed deposits, where a Uranium Mine must be built first. The locations are in the Resource territories sheet; see `04-resources.md`.
 
-- Western US
-- Slovakia
-- Belgian Congo
-- Yukon
-- Xinjiang
+Nukes are bought separately from the Atomic Bomb they carry, because nuclear attacks should not be easy (owner, 2026-12-31). Rockets are not a separate unit; they are an ability of Rocket Sites and, after `E.5.02`, Air Bases.
 
 `P.7.NU Nuclear Reactor` provides uranium production capability.
 

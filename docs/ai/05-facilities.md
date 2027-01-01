@@ -1,6 +1,6 @@
 # Topic: Facilities and Installations
 
-Last updated: 2026-12-31  
+Last updated: 2027-01-01  
 Status: Active
 
 ## Purpose
@@ -105,11 +105,14 @@ If a Naval Base becomes inoperative, it loses these applicable abilities until r
 
 ### Damage Threshold
 
-Bases become inoperative at **3 or more damage points**.
+Established (owner, 2026-12-31; RULE-062, RULE-075):
 
-There are no established intermediate functional thresholds.
+- The `Hit Points` of a facility in the Objects sheet are the damage at which it stops producing or functioning.
+- Its maximum damage is twice that number. Damage above the maximum is not applied.
+- Air Bases and Naval Bases are inoperative at 3 or more damage. Other bases follow their own `Hit Points`.
+- Exceptions are stated per object, such as the Bunker, which is destroyed at 10 damage.
 
-Damage reduces the applicable Base abilities until the Base is repaired.
+This also covers the unique research facilities (Research Centres and Institutes); their values are in the Objects sheet.
 
 ## Seaplane Base
 
@@ -135,7 +138,7 @@ Established rules:
 - Facilities can receive damage from applicable attacks/effects.
 - Facility damage affects operational capability according to facility rules.
 - Facility damage does not destroy the associated technology.
-- Bases become inoperative at 3+ damage.
+- A facility stops functioning at the damage given by its `Hit Points`; the maximum damage is twice that (RULE-075).
 - Damaged Bases lose applicable abilities until repaired.
 - Repair restores operation according to the applicable repair rules.
 
@@ -224,7 +227,7 @@ Oil Derricks and Oil Platforms are physical infrastructure.
 Current parameters:
 
 - Oil Derrick: 6 IPC construction cost.
-- Oil Platform: 8 IPC construction cost.
+- Oil Platform: 7 IPC construction cost.
 - Both have defined physical piece quantities.
 
 Oil Platforms can be contested/captured through naval control of their associated sea zone.
@@ -257,7 +260,8 @@ Not every facility necessarily uses every field.
 
 ## Current Open Questions
 
-- How much damage makes a unique research facility inoperative (only Bases have an established threshold).
+- Does `FAC-RADAR` stay a facility, or is radar only the AAA upgrade of `E.1.01`?
+- Which technology, if any, unlocks the Uranium Mine?
 - Exact captured facility/technology dependency rules.
 - Exact repair procedure where it differs from standard A&A repair.
 - Exact definition of minor units eligible for Research Centre establishment bonuses.
@@ -277,6 +281,6 @@ A future AI working on facilities should:
 5. Keep facility unlock, construction, placement, ownership, operation, damage, and repair as separate concepts.
 6. Do not assume captured facilities transfer technologies.
 7. Captured Research Centres and Institutes do nothing for the captor (RULE-082).
-8. Preserve the established 3+ damage inoperative threshold for Bases.
+8. Preserve the damage rule of RULE-062 and RULE-075; take thresholds from the Objects sheet.
 9. Use the facility's explicit function rather than deriving function from its name.
 10. Mark unresolved facility rules explicitly instead of filling them from general Axis & Allies assumptions.

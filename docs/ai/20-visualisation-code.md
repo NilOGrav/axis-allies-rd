@@ -1,6 +1,6 @@
 # Topic: Visualisation Code
 
-Last updated: 2026-12-08
+Last updated: 2027-01-01
 Status: Active
 
 ## Purpose
@@ -331,7 +331,7 @@ The Tech List can be exported as an Obsidian vault: one Markdown note per techno
 | VIS-117 | A note links to its prerequisites only. There are no "required by" links; Obsidian's backlinks show them. | Current design |
 | VIS-118 | A note file is named `<Tech_ID> <name>.md`. Unsafe characters are replaced, a colon becomes " -", names are NFC-normalised and cut at 200 bytes (the ID is never cut), names are unique case-insensitively, and every link target exists. A violation stops the export before anything is written. | Current design |
 | VIS-119 | The vault has `README.md`, a technologies folder and an index folder (names in `[obsidian]`, location in `paths.obsidian_dir`). Both folders belong to the export: a `.md` file in them that a run did not write is removed. A run with unchanged data rewrites no file. | Current design |
-| VIS-120 | Frontmatter fields: `tech_id`, `aliases`, `tags`, `domain_code`, `tier`, `domain`, `name`, `type`, `module`, `category`, `path` and `unit_id` (lists), `dependencies`. Sections: Description, Flavour text, Dependencies, Remarks; empty sections are omitted. `aliases`, `tags` and the structured `dependencies` entries (`group`, `mode`, `alternatives`, `via`) go beyond the fields named in the task. | Current design (extension) |
+| VIS-120 | Frontmatter fields: `tech_id`, `aliases`, `tags`, `domain_code`, `tier`, `domain`, `name`, `type`, `module`, `category`, `path` (list), `dependencies`. (`unit_id` was removed on 2027-01-01, when the Tech List dropped its `Unit_ID` column.) Sections: Description, Flavour text, Dependencies, Remarks; empty sections are omitted. `aliases`, `tags` and the structured `dependencies` entries (`group`, `mode`, `alternatives`, `via`) go beyond the fields named in the task. | Current design (extension) |
 | VIS-121 | Index notes: All Technologies, Domains, Tiers, Modules, Paths. `Tiers` goes beyond the notes named in the task. | Current design (extension) |
 
 How dependencies appear in a note:

@@ -1,6 +1,6 @@
 # Open Questions
 
-Last updated: 2026-12-09
+Last updated: 2027-01-01
 Status: Draft (first version; only the visualisation tooling is listed so far)
 
 ## Purpose
@@ -26,7 +26,7 @@ The detailed wording, status and context are in `20-visualisation-code.md` (Open
 | VIS-122 | Are the Obsidian vault layout, the `--obsidian` flag name, the file name format, export-owned folders with removal of stale notes, and the extra frontmatter and index note acceptable? (chosen during implementation) | 20 |
 | VIS-123 | Should Obsidian notes mention which module a group's alternatives belong to, or mark groups that become obsolete without a module (VIS-042)? | 20 |
 
-## Data observations (Tech List v9.4, 2026-12-31)
+## Data observations (Tech List v9.6, 2027-01-01)
 
 These are findings from the data checks, for the designer to judge. They may have changed with later Tech List versions; check with `python src/tech_tree.py --check`.
 
@@ -34,11 +34,13 @@ These are findings from the data checks, for the designer to judge. They may hav
 |---|---|
 | Three technologies of tier 3 or higher have no prerequisite (`E.3.02`, `M.5.06`, `N.6.06`). Some may be intentional. | 02 |
 
-## Domains and research facilities (Issue #9)
+## Domains, facilities and objects
 
 | ID | Question | Topic |
 |---|---|---|
-| — | How much damage makes a unique research facility (`RCENTRE`, `RINSTITUTE`) inoperative? | 05 |
+| — | Does `FAC-RADAR` stay a facility, or is radar only the AAA upgrade of `E.1.01`? | 05 |
+| — | Which technology, if any, unlocks the Uranium Mine? | 05 |
+| — | Should the number of land mines and sea mines that can be placed per turn be limited? | 05 |
 | — | A tie-breaker for interdisciplinary technologies (proposed in 03, not decided). | 03 |
 
 ## Other topics

@@ -284,13 +284,12 @@ def render_frontmatter(tech_id, row, groups):
     lines.append(f"module: {yaml_string(field(row, 'Module'))}")
     lines.append(f"category: {yaml_string(field(row, 'Category'))}")
 
-    for key, column in (("path", "Path"), ("unit_id", "Unit_ID")):
-        values = comma_list(row.get(column))
-        if values:
-            lines.append(f"{key}:")
-            lines.extend(f"  - {yaml_string(v)}" for v in values)
-        else:
-            lines.append(f"{key}: []")
+    paths = comma_list(row.get("Path"))
+    if paths:
+        lines.append("path:")
+        lines.extend(f"  - {yaml_string(v)}" for v in paths)
+    else:
+        lines.append("path: []")
 
     if groups:
         lines.append("dependencies:")
